@@ -1,0 +1,2993 @@
+{
+  "id": "9abd379d-6cdb-4219-a235-0571c685c30b",
+  "name": "Value at Risk: GPU V CPU",
+  "creationDate": "Tue, 16 Dec 2025 11:39:00 GMT",
+  "lastUpdateDate": "Wed, 17 Dec 2025 11:05:59 GMT",
+  "thumb": "data:image/png;base64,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",
+  "screenDetails": [
+    {
+      "label": "Dashboards",
+      "value": "10f50e11-be83-7b02-790e-0d0f9e2d6c2f"
+    }
+  ],
+  "screens": [
+    {
+      "id": "10f50e11-be83-7b02-790e-0d0f9e2d6c2f",
+      "name": "Dashboards",
+      "thumb": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAACJCAYAAABpXHdXAAAReUlEQVR4Xu2de3gTdbrHvzO5tGnS0kJbaEuvUNrSGxR0YdGzypFFeeTs4gVBXY4uikfBC6gLiKuAgKCsj3jwPM8CC6icFXdxcT1e0MPKuioLSEFoUtqGtumFll5SSkiaJk0m55kp5RQobQZz68w7/9Amb3/zez/vfOadScgvDJ4p9oA2IkAELifw5gSGf4AhQejIIAJ9ECBB6LAgAv0Q6FMQDwcwLHEjAkTgKkE4N/Y/lo7bfl8NeNwAqwR4YVgl3n8wFXN31fSC5kH1i7lIX1MKgL+FES7Xev3c12P80xzAuQCFqtffdP/l5lkJWLS34arHqVJEICgE+hYkDSNjNHh6z2l8vqgQ7JMHAZUG7z+Ygrm7aoV53p6lxT59KxrWTkTRxlM422bFW/eOwlN76wCXA5bfTUbUc4cBRoHSFQUYu/YH4WdBCg8HlduGt2aPweMfNiA/XoGSZhfAudG+YQKinz/S7ZoyPChMaKfBI9D8SgGqzA5Ehimw9Z8tWHhzPDLXGi6bUMULucJJOHfDKXS5PWhfVyCcUJ1uDxxuDskr9dCoWPxrZiT0Z+048XyO8FxJgx1T/8sojDUpVYuXpiegaKQGlk4OGhWD5FV6ODaOR9hzx/9/f30JUv3bsUiL1eJv5edwY4oOUb/5XjhYewvy4m1xWPO/TTizKh+3vV2OUw3W7ssylr80Y3BocTYmbaoAuhzY+eAoPLS7WxxeNKGDuF24LTsa+41WzM7X4U8nzgtJ16wch9TVeiREuNFo5zsMbUQgiASuEsTjAdxOgFUAXZ3dBzR/OaQMu0wQ4ZLK1dUthULR/TP/N/zv/Nmf4y/LFN0y8Jv74iUVwz/pAfj98Bv/Ox8rXMZdjOd/5zuNEEsbEQgiAXGvYvW+pwjipGnXRCBQBMQJEqhZ0X6IQIgQIEFCpBA0jdAkcEkQYGVozpBmRQSCSkDwgr8bJkGCWgfaeYgSIEFCtDA0rdAgcLkgarU63Ol0dqrVao3T6bTn5uY+yjAMo9frt4wYMSI3IiIioaqqaj8ANi8v7xGPx+MxGAxblUqlMisr698ZhlF4PJ4ug8HwDv9ib2jkSLMgAtdN4KoOwmi12iibzXZhyJAh8UlJSdNYltVUV1d/kJKScqdCodDo9fptvQRxNTY2ftHW1naGn0JeXt6C5ubmr2JjY6eUlpbyktBGBAYzAbrEGszVo7n7nQAJ4nfEtIPBTIAEGczVo7n7nQAJ4nfEtIPBTIAEGczVo7n7nUDfgkRFRcWNGjXq8ePHj6/uPYWUlJQbdDpdTmlp6bv846mpqVNqamq+u9Y04+Li0ltaWqp7ns/MzLzDaDR+7ve0aAdEwDcE+hZk3Lhxz//www+vsyyrzMnJ+VVYWFjKyZMn148ePXqmQqGINBgMO1JSUiYzDMPyghQVFb3Mz8dsNv/t7Nmzx7Kzs/+DZVldfX39e4mJibM5jrMwDKPq6OioNJlMX44cOfIGk8l00Dc50ChEwG8Ern2JxXcRi8Vi1mg02pycnCUVFRWbPR6Py2azWfgPdYSFhWn5aTkcDtuQIUOG8z/b7XYLx3Gu8PDwSIVCobLZbOdcLpeTf06n08VardZWlmXZiIiIGKvVavZbWjQwEfANAboH8Q1HGkWiBK4Q5KanCjByYqZEk6W0iMDABHbP+7BXEHWQgYlRhIwJkCAyLj6lPjABEmRgRhQhYwJ9CnKLFIHU1tbeOGfOHMPBgwdt18jv7wAkmfsA9TwNoF6mufM172+TjyA8heLi4sLp06frW1tb3X1QIUGkeGbsPyd5C5LAMOGNHk9nb0ZHjx4tnDFjhqG5mV/O8bKNBCFBriQgrw7Sk/2hQ4cKli5dWvX1119bexEhQUgQEqSHQHl5+YRp06adrK2t7br4GAlCgpAgvQk0NTX9pKCgoLipqYm/3CJBSBAS5EoCy5YtS1i/fn0jCSLLV/DkfZMu8oRIHUQkMAmEkyAiikiCiIAlkVASxJtC3q5QJO1zu/9bpm+W0RuF1z5I5Pky7zV4UAfx5mwirRjqICLqSYKIgCWRUBJERCFJEBGwJBJKgogoJAkiApZEQkkQEYUkQUTAkkgoCSKikCSICFgSCb0OQZ4pFpbwkd325oRVkGPu+r37sH/NYVnmzte8/62Pl3nleJDwkEgQ+Z0Ygy1IyW9ykBKjxpDlJ/D6vyVh4U1x6HByWPxRPd472oay5WPxP4bzeGDCUDz6QQ0enxKHrLhwbPpHM9bdmYipbxvx1cJMxK44iXsKYzDvhqHYecSMunYnxidFYPO3Lb5rdAEQpHz5WAyPVCH6hRPYfPdIwMPAyXlQ1mTHln+ase2+FKz4rAFNF7o/qnJkcRaiwhXIfrXUd3leOVIAOshH8zPwxJ46HF2SjcSXS4QZNL2SDwYMJr1ZhiqzU6gzC6DK7MCvd9cKx8uUdC1+uqnCf7kHW5BhWoUghL3Lg8QoFVpsLmhUDBQMg3N2N/ITwqFv7ER8pBJ2JweLo/tLqQoTNeA8HrAM//WJgJvzwOHywNjqEH7PHREOJcvgRIPdd/ACIEiMRgGn2wObk0PSEBXOnO9CZmwY2jpcMHe4kRClREyEEiq2O++TDXYkR6tR2y6sveefLQCCpA9VC6KXN3ei0+UR8ojVKmHucEGrYmF1clArGOFk6nBxqGvvEo4XpYJB7Tk/5h5sQfxTUT+NGgBB/DTzHzdsAAT5cRP0419flyCPfvG8H6cUukNvnf465Jj7qc++wrebimWZO1/z/jda9id0jaWZhQAB+s+KvYpA74OEwBEZ4Clcx/sg8lwbiq8LCRLgozMEdkeCiCgCCSIClkRCSRARhSRBRMCSSCgJIqKQJIgIWBIJJUFEFJIEEQFLIqEkiIhCkiAiYEkklAQRUUgSRAQsiYSSICIKSYKIgCWRUBJERCFJEBGwJBJKgogoJAkiApZEQkkQEYUkQUTAkkgoCSKikCSICFgSCSVBRBSSBBEBSyKhJIiIQpIgImBJJJQEEVFIEkQELImEXocgtKqJRGrvZRr0kdv+QNGyP5fo0GfSadmfq1UJjCDWDYW46a0KHFg4BuEqBplrDDj6bLawvM+r+5vw4cMZeGR3DW4ZrUODxYXDNTZhqpNStfju6THCKiBWB4dn/1qPCBWLPxw2e3l6FBHmJ0Fa1xSAX6RkzrvVmJYVJSxxpGQhrPIx910Tdt6figUf1GDl7Yn45fZKHHo6GzErToB7YzxMbU5hyZ/G1fkCn70l50Uk5GVogDrIryYOxWszkzDpzXLUnHPi7Op8NJzvwgO7TPj7wkwMf6kE7esKhSWRdGpWyDly2Qkvk7jOsOtatMEPl1iW9YUY9sJJnFtXAH5hn6hlJ/DNk2NwutWBh9+vwU/TtLA63Nh0VzLOdbhQXN+B27OHCMvCTM2MFLLnl/n5rtqKqlYnHvtz7XUS6efP/CTIgsnDsGFmEoo2luGJm+IEQRotXcgZHo4/Fp/DjJwoLP6oDvMnxeLJv9Rhz0MZyH/tFBwbx4PjPEhepcdXT2Ti5X0NmJUfjXl/rPFt7gEUZPPdyZi5rRL/qLRieKQSdS/n4f73TGi2uoTHSpeNRZfbg7SharxzxIyn9tb7NtcrRwsVQfybpY9G95MgPpqd/4YJkCD+S+BHjEyCiIBHgtA9iFf3ICKOKQolAhIn0OeyP4UST/pa6fF3hHLM/QyAVpnWfKC0aV2sXoTk/kbhQAeLHJ8nQUgQ9HwNtBwFGChnEoQEIUH6sYQEIUFIEBJkoEba/Tzdg3jHSU5R1EGog1AHoQ7i3TmPOoh3nOQURR2EOgh1EOog3p3zqIN4x0lOUdRBqINQB6EO4t05jzqId5zkFEUdhDoIdRDqIN6d86iDeMdJTlHUQaiDUAehDuLdOY86iHec5BTVRweZt2eJnAhcyvXde96AHHOv+PIADm05LsuaD5x0YFY1GXgeIRAh94/chkAJQnAKJMilopAgIXh8Bn1KgRVEq2ZxZHEWsoeHQ7HkOPRLc5AQpYLHA0RrFFA+exzHnstGeXMnulzAx4Z2/O4XIxEZxmLoipP+pRUgQZpfyUfWulI0vVIABQvkvFqKihYHjj+XjeRoNdRKBndtr8LXlVZ8PD8Dd2yp9G/ePaua+Hcvg3X0wAoS0pQCJEjIMSBB+isJCUKXWHv3Yf+awyEnbmhMqM/3QUJjajQLIhB8AiRI8GtAMwhhAiRICBeHphZ8AiRI8GtAMwhhAiRICBeHphZ8An0LMnr06OmnT5/+omd+8fHxmc3Nzcbe8x02bFia2Ww2BT8HmgER8BuBvgUpKioSVvru6upqUiqVw6xWa4lSqYwsLy//YMyYMfeUlZX9qaCg4HGO4xx6vX6b36ZHAxOB4BLoXxCLxXLEarXWREdH51dXV3+Snp4+w263N2q12lEsy4YDcPOC8EIdO3ZsVXBzob0TAZ8ToHsQnyOlAaVEgASRUjUpF58TIEF8jpQGlBIBEkRK1aRcfE6ABPE5UhpQSgRo0YZe1ZT7Z9JvkdKR3ZNLR0fHlIiIiO+ukRtf8/42EoQEubSqiSQF0el07OHDh8fl5uYe68MEEkTEWZE6iAhYoRo6hWXjjnKc2QFwveeYlpamNplMzivmTYKIKCQJIgLWYAw9cOBA7q233mq44qqBLrG8LCYJ4iWowRqm0WiYTz/9NHfq1Kn6izlQBxFRTBJEBKzBHGo0GidmZmYevfi1e9RBvCwmCeIlqMEeFhsbq1i5cmXyokWLdtKrWN5XkwTxnpVUIukSS0QlSRARsCQSSoKIKCQJIgKWREJJEBGFJEFEwJJC6L1Kpe3PLtf3/eRC76Rf8Zq4JN9NHuBgPg2gHoAcc6cOIuJMRx1EBCyJhJIgIgpJgoiAJZFQEkREIUkQEbAkEkqCiCgkCSIClkRCr0OQZ4qFJX9kt8n96w/kWHe+5v1v9PUHl/iQIPI7MYaCIH+dn4GfpGox4qUS2DaMw7JPzmDTrGS02rqQvFKPtnUFONXkwPgkDWZtr8KX5RbsuD8Vs8fFoKLZgVabC0O1Cti7OOSN0OC+d6qx8Rcjkbm29/9a9kG/C6AgZcvHIjVGjZv/swJ/mJOK9GFquDmgrLkTNgeHxR/V4ZsnxyD6BT9/qxaPrecLdPzQQX42SofPFozGor/UYsfhNuEbxY7Xd+DnWVFosbqQ99opnF2djwg1i5lbK/FtlRX218cj/sWTaFlbADfnER7fPjcVyat6/gOuD2rdM0QoCPLQjUPx8I2xuHtHFb5fkoUHd5mwZXYqjK2dmL2zGo2r87F+fxPm3TAUD7xnQpxOiUcmD8Os/GhsO2RGo6ULR2ttWHtnIiJULJZ/0oAt96Vi+G99fPAEUBC+Ppb1hbj1baPwNWvxOhWyXjWgytz9eZ4Fk2Pxxi+ToFt6wodHwzWG8rMgex7KwPTfG3Gs3o6JyRHIjg/H3KIYPPtxPcqaHGhZU4AwJYNfv1+D2nNOfP7YaCS8VIIzK/MRpmJw785qrJuRiAlvlPmeRSgI4vus/DRigAXxUxbih/WjIOInE+C/IEFEACdB6B7k6sOFlv0RoRCFyo8ACSK/mlPGIgiQICJgUaj8CFwtSF5e3gK9Xr+F/7e0tHQHy7Ke9PT0nxuNxs8uPrc1Ly/vUaPRuMvhcHTk5uY+3NjYuD8xMfGOysrK3RkZGfcZDIatMTExiUlJSXfq9fqtycnJ4+vq6o7FxsZmtLa2VvHj9LB2OByNDoejpampqSQ5OflfVCpVXHl5+S6O4ziNRhNlt9st8qsLZRwiBK4WJCYmJkGn0yXY7fb2+Pj4my9cuHCqrq7uiFKpVLtcLmdOTs4DCoVCywuSkJAwzmQyHeSTycvLm6/X67fn5uY+wgvCPxYdHZ00YsSIyTabrYoXJC0t7WcOh8NssVjqbTZbe1ZW1l2NjY3fWCyWlqioqLj4+PiJ7e3t5W1tbaacnJz558+fP1ZfX18cIrBoGvIjIAjyf1pXU/OPj6bgAAAAAElFTkSuQmCC",
+      "widgets": [
+        {
+          "id": "4333e18c-3389-c500-6780-afe07dfeb3aa",
+          "layout": {
+            "row": 0,
+            "column": 0,
+            "rowSpan": 37,
+            "colSpan": 12
+          },
+          "component": {
+            "id": "416b1f27-da0f-9abc-ecfa-4486ab44f713",
+            "key": "Accordion",
+            "options": {
+              "version": "4.7.7",
+              "Basics": {
+                "ComponentName": "accordion",
+                "Name": "",
+                "Direction": "Vertical",
+                "ScaleOnResize": false,
+                "NewProperty": true,
+                "Sections": [
+                  {
+                    "SectionId": "section_31052",
+                    "Title": "Info",
+                    "TitleAlign": "Left",
+                    "Expanded": true,
+                    "Flex": true,
+                    "MinSize": 100,
+                    "MaxSize": 250,
+                    "HideTitle": false
+                  },
+                  {
+                    "SectionId": "section_32123",
+                    "Title": "GPU: Value at Risk Query",
+                    "TitleAlign": "Left",
+                    "Expanded": true,
+                    "Flex": false,
+                    "Weight": 1,
+                    "Resizeable": false,
+                    "HideTitle": false
+                  },
+                  {
+                    "SectionId": "section_32138",
+                    "Title": "CPU: Value at Risk Query",
+                    "TitleAlign": "Left",
+                    "Expanded": true,
+                    "Flex": false,
+                    "Weight": 1,
+                    "Resizeable": false,
+                    "HideTitle": false
+                  },
+                  {
+                    "SectionId": "section_32153",
+                    "Title": "Historical Comparison: GPU vs CPU",
+                    "TitleAlign": "Left",
+                    "Expanded": true,
+                    "Flex": false,
+                    "Weight": 1,
+                    "Resizeable": false,
+                    "HideTitle": false
+                  }
+                ]
+              },
+              "Style": {
+                "advanced": "",
+                "cssClasses": "",
+                "Theme": "Dark"
+              },
+              "Alignment": {
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "paddingTop": 0,
+                "paddingBottom": 0,
+                "innerPaddingLeft": 0,
+                "innerPaddingRight": 0,
+                "innerPaddingTop": 0,
+                "innerPaddingBottom": 0,
+                "titlePaddingLeft": 0,
+                "titlePaddingRight": 0,
+                "titlePaddingTop": 7,
+                "titlePaddingBottom": 7
+              },
+              "format": {
+                "titleFontSize": 16,
+                "titleHorizontal": "Center",
+                "titleShadow": false,
+                "tileBorderWidth": 0,
+                "tileBorderRounding": 0,
+                "tileBorderColor": "#000000",
+                "tileBackgroundColor": "#000000",
+                "tileTransparentBackground": true,
+                "tileShadow": false
+              }
+            },
+            "containerId": null,
+            "components": [],
+            "widgets": [
+              {
+                "id": "3e3d9429-c943-0709-d07c-5382c4f2a640",
+                "layout": {
+                  "row": null,
+                  "column": null,
+                  "rowSpan": 12,
+                  "colSpan": 6
+                },
+                "component": {
+                  "id": "a5dc3d58-112e-40a7-20cf-7d6da9ca77a0",
+                  "key": "Panel",
+                  "options": {
+                    "version": "v2.11.0",
+                    "Basics": {
+                      "ComponentName": "panel",
+                      "Name": "",
+                      "RelativeHeight": true,
+                      "Advanced": false,
+                      "UserLayout": false,
+                      "Floatable": true,
+                      "EnableWebGLContext": false,
+                      "ColCount": 24,
+                      "RowHeight": 25,
+                      "RowCount": 2,
+                      "ExpandWidgets": "None",
+                      "Repeatable": false,
+                      "RepeatableViewstate": ""
+                    },
+                    "Style": {
+                      "advanced": "",
+                      "cssClasses": ""
+                    },
+                    "Alignment": {
+                      "paddingLeft": 0,
+                      "paddingRight": 0,
+                      "paddingTop": 0,
+                      "paddingBottom": 0,
+                      "innerPaddingLeft": 0,
+                      "innerPaddingRight": 0,
+                      "innerPaddingTop": 0,
+                      "innerPaddingBottom": 0,
+                      "titlePaddingLeft": 0,
+                      "titlePaddingRight": 0,
+                      "titlePaddingTop": 7,
+                      "titlePaddingBottom": 7
+                    },
+                    "format": {
+                      "titleFontSize": 16,
+                      "titleHorizontal": "Center",
+                      "titleShadow": false,
+                      "tileBorderWidth": 0,
+                      "tileBorderRounding": 0,
+                      "tileBorderColor": "#000000",
+                      "tileBackgroundColor": "#000000",
+                      "tileTransparentBackground": true,
+                      "tileShadow": false
+                    }
+                  },
+                  "containerId": null,
+                  "components": [],
+                  "widgets": [
+                    {
+                      "id": "ece22d7e-b37b-d3a0-f2df-34d8b259b9c4",
+                      "layout": {
+                        "row": 1,
+                        "column": 12,
+                        "rowSpan": 1,
+                        "colSpan": 12
+                      },
+                      "component": {
+                        "id": "54f79d73-af7b-1d94-236e-b4cbbf98ab97",
+                        "key": "Dataform",
+                        "options": {
+                          "version": "v2.4.0",
+                          "isDataform": true,
+                          "Basics": {
+                            "Name": "",
+                            "Data": {
+                              "_dashboardsType": "data",
+                              "value": "Form"
+                            },
+                            "SubmitButtonText": "Submit",
+                            "ValidationAnalytic": "",
+                            "ExpandDictParameters": true,
+                            "ForceExecute": false,
+                            "ShowReset": false,
+                            "ShowSubmit": true,
+                            "FloatSubmit": true,
+                            "FloatReset": true,
+                            "ViewStates": [
+                              {
+                                "PathEnc": "Form%2Flevel",
+                                "DisplayName": "Level",
+                                "HideParameter": false,
+                                "Tooltip": "",
+                                "FieldType": {
+                                  "_Type": "Default",
+                                  "Data": "",
+                                  "DataSourceMapping": {},
+                                  "Items": [],
+                                  "DropdownPossibleValues": []
+                                }
+                              },
+                              {
+                                "PathEnc": "Form%2FriskGroup",
+                                "DisplayName": "Risk Group",
+                                "HideParameter": false,
+                                "Tooltip": "",
+                                "FieldType": {
+                                  "_Type": "Default",
+                                  "Data": "",
+                                  "DataSourceMapping": {},
+                                  "Items": [],
+                                  "DropdownPossibleValues": []
+                                }
+                              },
+                              {
+                                "PathEnc": "Form%2FstartDate",
+                                "DisplayName": "Start Date",
+                                "HideParameter": false,
+                                "Tooltip": "",
+                                "FieldType": {
+                                  "_Type": "Default",
+                                  "Data": "",
+                                  "DataSourceMapping": {},
+                                  "Items": [],
+                                  "DropdownPossibleValues": []
+                                }
+                              },
+                              {
+                                "PathEnc": "Form%2FendDate",
+                                "DisplayName": "End Date",
+                                "HideParameter": false,
+                                "Tooltip": "",
+                                "FieldType": {
+                                  "_Type": "Default",
+                                  "Data": "",
+                                  "DataSourceMapping": {},
+                                  "Items": [],
+                                  "DropdownPossibleValues": []
+                                }
+                              }
+                            ],
+                            "Actions": [
+                              {
+                                "DataSource": {
+                                  "_dashboardsType": "data",
+                                  "value": "GPU"
+                                },
+                                "Async": true,
+                                "_Type": "query"
+                              },
+                              {
+                                "DataSource": {
+                                  "_dashboardsType": "data",
+                                  "value": "CPU"
+                                },
+                                "Async": true,
+                                "_Type": "query"
+                              }
+                            ]
+                          },
+                          "Style": {
+                            "advanced": "",
+                            "cssClasses": "",
+                            "minWidth": "",
+                            "display": "Row",
+                            "inline": "Top",
+                            "labelWidth": "",
+                            "labelPadding": "",
+                            "labelAlign": "Left",
+                            "padding": "",
+                            "verticalSpacing": "",
+                            "submitOffset": "",
+                            "resetOffset": "",
+                            "formMargin": ""
+                          },
+                          "Alignment": {
+                            "paddingLeft": 0,
+                            "paddingRight": 0,
+                            "paddingTop": 0,
+                            "paddingBottom": 0,
+                            "innerPaddingLeft": 10,
+                            "innerPaddingRight": 0,
+                            "innerPaddingTop": 0,
+                            "innerPaddingBottom": 0,
+                            "titlePaddingLeft": 0,
+                            "titlePaddingRight": 0,
+                            "titlePaddingTop": 7,
+                            "titlePaddingBottom": 7
+                          },
+                          "format": {
+                            "titleFontSize": 16,
+                            "titleHorizontal": "Center",
+                            "titleShadow": false,
+                            "tileBorderWidth": 0,
+                            "tileBorderRounding": 0,
+                            "tileBorderColor": "#000000",
+                            "tileBackgroundColor": "#000000",
+                            "tileTransparentBackground": true,
+                            "tileShadow": false
+                          }
+                        },
+                        "containerId": null,
+                        "components": [],
+                        "widgets": [],
+                        "definitionId": "27",
+                        "hasOnSettingsChange": true
+                      }
+                    },
+                    {
+                      "id": "4cef65b1-8751-ef79-1d15-5c184cc5234a",
+                      "layout": {
+                        "row": 0,
+                        "column": 0,
+                        "rowSpan": 2,
+                        "colSpan": 12
+                      },
+                      "component": {
+                        "id": "951acefe-b4ea-95d6-babc-22972158b0f8",
+                        "key": "BasicComponents",
+                        "options": {
+                          "version": "v2.9.0",
+                          "Basics": {
+                            "ComponentName": "Text",
+                            "Name": "",
+                            "HtmlText": "<h1 style=\"text-align: center; font-family: 'Segoe UI', sans-serif;\">\n  VaR by Level, Portfolio, and Date\n</h1>\n<h4 style=\"text-align: center; font-family: 'Segoe UI', sans-serif;\">\n  3 L4 GPUs vs 48 CPU cores</h4>",
+                            "Data": "",
+                            "Template": "",
+                            "Theme": "Dark",
+                            "FontSize": 14,
+                            "horizontal": "Left",
+                            "vertical": "Middle",
+                            "tooltip": "",
+                            "AllowUnsafeContent": false,
+                            "version": "4.2.0s2"
+                          },
+                          "Style": {
+                            "advanced": "",
+                            "cssClasses": ""
+                          },
+                          "Alignment": {
+                            "paddingLeft": 0,
+                            "paddingRight": 0,
+                            "paddingTop": 0,
+                            "paddingBottom": 0,
+                            "innerPaddingLeft": 10,
+                            "innerPaddingRight": 0,
+                            "innerPaddingTop": 0,
+                            "innerPaddingBottom": 0,
+                            "titlePaddingLeft": 0,
+                            "titlePaddingRight": 0,
+                            "titlePaddingTop": 7,
+                            "titlePaddingBottom": 7
+                          },
+                          "format": {
+                            "titleFontSize": 16,
+                            "titleHorizontal": "Center",
+                            "titleShadow": false,
+                            "tileBorderWidth": 0,
+                            "tileBorderRounding": 0,
+                            "tileBorderColor": "#000000",
+                            "tileBackgroundColor": "#000000",
+                            "tileTransparentBackground": true,
+                            "tileShadow": false
+                          }
+                        },
+                        "containerId": null,
+                        "components": [],
+                        "widgets": [],
+                        "definitionId": "17",
+                        "hasOnSettingsChange": true
+                      }
+                    }
+                  ],
+                  "definitionId": "50",
+                  "hasOnSettingsChange": true
+                },
+                "sectionId": "section_31052"
+              },
+              {
+                "id": "0d21b7dc-4c53-59c5-684d-8ce147758afe",
+                "layout": {
+                  "row": null,
+                  "column": null,
+                  "rowSpan": 12,
+                  "colSpan": 6
+                },
+                "component": {
+                  "id": "78b17f95-c275-404c-0c77-d2daee440494",
+                  "key": "Panel",
+                  "options": {
+                    "version": "v2.11.0",
+                    "Basics": {
+                      "ComponentName": "panel",
+                      "Name": "",
+                      "RelativeHeight": true,
+                      "Advanced": false,
+                      "UserLayout": false,
+                      "Floatable": true,
+                      "EnableWebGLContext": false,
+                      "ColCount": 36,
+                      "RowHeight": 25,
+                      "RowCount": 24,
+                      "ExpandWidgets": "None",
+                      "Repeatable": false,
+                      "RepeatableViewstate": ""
+                    },
+                    "Style": {
+                      "advanced": "",
+                      "cssClasses": ""
+                    },
+                    "Alignment": {
+                      "paddingLeft": 0,
+                      "paddingRight": 0,
+                      "paddingTop": 0,
+                      "paddingBottom": 0,
+                      "innerPaddingLeft": 0,
+                      "innerPaddingRight": 0,
+                      "innerPaddingTop": 0,
+                      "innerPaddingBottom": 0,
+                      "titlePaddingLeft": 0,
+                      "titlePaddingRight": 0,
+                      "titlePaddingTop": 7,
+                      "titlePaddingBottom": 7
+                    },
+                    "format": {
+                      "titleFontSize": 16,
+                      "titleHorizontal": "Center",
+                      "titleShadow": false,
+                      "tileBorderWidth": 0,
+                      "tileBorderRounding": 0,
+                      "tileBorderColor": "#000000",
+                      "tileBackgroundColor": "#000000",
+                      "tileTransparentBackground": true,
+                      "tileShadow": false
+                    }
+                  },
+                  "containerId": null,
+                  "components": [],
+                  "widgets": [
+                    {
+                      "id": "dacefa34-b0ce-1e3a-5bdf-f03434962e7c",
+                      "layout": {
+                        "row": 0,
+                        "column": 0,
+                        "rowSpan": 24,
+                        "colSpan": 17
+                      },
+                      "component": {
+                        "id": "66c3b650-5a4a-aec9-26d8-73ae5de6f8db",
+                        "key": "ChartGL",
+                        "options": {
+                          "version": "v2.12.0",
+                          "possibleLegendGroups": [
+                            "None"
+                          ],
+                          "possiblePositions": [
+                            "Top",
+                            "Bottom",
+                            "Left",
+                            "Right"
+                          ],
+                          "Style": {
+                            "advanced": "",
+                            "cssClasses": ""
+                          },
+                          "Basics": {
+                            "Name": "",
+                            "Hover": "",
+                            "Selected": "",
+                            "Focus": "",
+                            "SelectFirstPoint": false,
+                            "RangeSelection": false,
+                            "Zoom": true,
+                            "Duration": 400,
+                            "Easing": "easeOutQuart",
+                            "TrackLoadTime": false,
+                            "LoadTime": "",
+                            "UsePatterns": false,
+                            "UseHierarchicalRules": true
+                          },
+                          "Layers": [
+                            {
+                              "possibleActionsColumns": [
+                                "None",
+                                "<thisX>",
+                                "<thisY>",
+                                "<thisName>",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleColorColumns": [
+                                "None",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleIconColumns": [
+                                "",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleRadiusData": [
+                                "Fixed Size"
+                              ],
+                              "possibleLayers": [],
+                              "possibleRulesColumns": [],
+                              "possibleXColumns": [
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleYColumns": [
+                                "*",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleMultiColumns": [
+                                "",
+                                "*",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "Data": {
+                                "_dashboardsType": "data",
+                                "value": "GPU"
+                              },
+                              "PaletteTheme": " ",
+                              "Palette": [
+                                {
+                                  "type": "#0061FF"
+                                },
+                                {
+                                  "type": "#F23A66"
+                                },
+                                {
+                                  "type": "#009BAB"
+                                },
+                                {
+                                  "type": "#7647CC"
+                                },
+                                {
+                                  "type": "#FFC300"
+                                },
+                                {
+                                  "type": "#9FA3A6"
+                                },
+                                {
+                                  "type": "#003A99"
+                                },
+                                {
+                                  "type": "#A90B31"
+                                },
+                                {
+                                  "type": "#005D67"
+                                },
+                                {
+                                  "type": "#452481"
+                                }
+                              ],
+                              "Actions": [],
+                              "HighlightRules": [],
+                              "_Id": "L0",
+                              "_Type": "Bar",
+                              "possibleXAxes": [
+                                "X-Axis 1"
+                              ],
+                              "possibleYAxes": [
+                                "Y-Axis 1"
+                              ],
+                              "Name": "Layer 1",
+                              "XAxisId": "X-Axis 1",
+                              "YAxisId": "Y-Axis 1",
+                              "Opacity": 80,
+                              "LegendGroup": "None",
+                              "ColorData": "None",
+                              "ShowCurrentTick": false,
+                              "CacheStreamingData": false,
+                              "Legend": true,
+                              "Enabled": true,
+                              "Labels": {
+                                "Align": "center",
+                                "Color": "#000000",
+                                "Enabled": false,
+                                "Font": {
+                                  "Bold": false,
+                                  "Size": 12
+                                },
+                                "Frequency": 1,
+                                "Offset": "0",
+                                "Rotation": 0,
+                                "MaxLabels": 10,
+                                "Template": "{{x}}, {{toFixed y 2}}"
+                              },
+                              "XAxis": "date",
+                              "YAxis": "*",
+                              "XAxisMulti": "",
+                              "Bars": {
+                                "BarWidth": 95,
+                                "BarFixedWidth": 10,
+                                "BarWidthType": "Percentage",
+                                "BarOrientation": "Vertical",
+                                "BorderWidth": 4,
+                                "BorderOpacity": 100,
+                                "BorderPalette": [
+                                  {
+                                    "type": "#0061FF"
+                                  },
+                                  {
+                                    "type": "#F23A66"
+                                  },
+                                  {
+                                    "type": "#009BAB"
+                                  },
+                                  {
+                                    "type": "#7647CC"
+                                  },
+                                  {
+                                    "type": "#FFC300"
+                                  },
+                                  {
+                                    "type": "#9FA3A6"
+                                  },
+                                  {
+                                    "type": "#003A99"
+                                  },
+                                  {
+                                    "type": "#A90B31"
+                                  },
+                                  {
+                                    "type": "#005D67"
+                                  },
+                                  {
+                                    "type": "#452481"
+                                  }
+                                ]
+                              },
+                              "Bubbles": {}
+                            }
+                          ],
+                          "Xaxes": [
+                            {
+                              "Bounds": "",
+                              "Type": "Category",
+                              "Position": "Bottom",
+                              "Width": 0,
+                              "Ticks": 10,
+                              "Color": "",
+                              "Stacked": false,
+                              "Title": {
+                                "Display": false,
+                                "LabelString": "",
+                                "FontSize": 16
+                              },
+                              "Range": {
+                                "UseMinMax": false,
+                                "Min": "",
+                                "Max": "",
+                                "SelectionMin": "",
+                                "SelectionMax": "",
+                                "ResetToNull": true
+                              },
+                              "Gridlines": {
+                                "GridlinesOffset": false,
+                                "GridlinesColor": "",
+                                "GridlinesOpacity": 15
+                              },
+                              "Format": {
+                                "Display": true,
+                                "Rotation": 0,
+                                "BeginAtZero": false,
+                                "Format": "Number",
+                                "DateFormat": "",
+                                "Precision": 2,
+                                "FontSize": 12,
+                                "Prefix": "",
+                                "Suffix": "",
+                                "HideTrailingZeroes": false,
+                                "MultiAxis": []
+                              },
+                              "FilterUnique": true,
+                              "Sort": false
+                            }
+                          ],
+                          "Yaxes": [
+                            {
+                              "Bounds": "",
+                              "Type": "Linear",
+                              "Position": "Left",
+                              "Width": 0,
+                              "Ticks": 10,
+                              "Color": "",
+                              "Stacked": false,
+                              "Title": {
+                                "Display": true,
+                                "LabelString": "Value At Risk $",
+                                "FontSize": 16
+                              },
+                              "Range": {
+                                "UseMinMax": false,
+                                "Min": "",
+                                "Max": "",
+                                "SelectionMin": "",
+                                "SelectionMax": "",
+                                "ResetToNull": true
+                              },
+                              "Gridlines": {
+                                "GridlinesOffset": false,
+                                "GridlinesColor": "",
+                                "GridlinesOpacity": 15
+                              },
+                              "Format": {
+                                "Display": true,
+                                "Rotation": 0,
+                                "BeginAtZero": false,
+                                "Format": "Smart Number",
+                                "DateFormat": "",
+                                "Precision": 2,
+                                "FontSize": 12,
+                                "Prefix": "",
+                                "Suffix": "",
+                                "HideTrailingZeroes": false
+                              }
+                            }
+                          ],
+                          "Overlay": {
+                            "ShowCrosshairs": true,
+                            "ShowCoordinates": true,
+                            "SnapToPoint": true,
+                            "UseCustomTooltip": false,
+                            "CustomTooltip": "<table><thead><tr><th>{{this.0.xAxis}}</th><th></th></tr></thead><tbody>{{#each this}}<tr><td width=\"{{width}}\"><i class=\"{{icon}}\" style=\"color:{{color}}; {{image}};\"></i> {{name}}: </td><td>{{yAxis}}</td></tr>{{/each}}</tbody></table>",
+                            "ShowAllLayers": true,
+                            "ShowAllPoints": false,
+                            "GroupByLayer": false
+                          },
+                          "Legend": {
+                            "Position": "Top",
+                            "UseCustomLegend": false,
+                            "CustomLegend": "\n<ul class=\"chartgl-legend\">\n  {{#each this}}\n    {{!-- legend color --}}\n    <li>\n      {{#if icon}}\n        <i style=\"height:{{width}}px;color:{{color}};margin-top:2.5px;margin-right:5px;{{image}}\"class=\"fa {{icon}}\"></i>\n      {{else}}  \n        {{#if bullColor}}\n          <span style=\"margin-right:5px;\">  \n            <i style=\"font-size: 16px;color:{{color}};margin-top:0;\" class=\"fa fa-ellipsis-v\"></i>\n            <i style=\"font-size: 8px;margin-left:-5px;color:{{bullColor}};margin-top:3px;position: absolute;\"class=\"fa fa-square\"></i>\n          </span>\n        {{else}}\n          {{#if isHeatmap}}\n            <svg style=\"background:{{color}}; border-radius:2px;width:{{width}}px; height:{{width}}px;margin-top:2px;margin-right:5px;{{image}}\"class=\"fa fa-square\"></svg>\n          {{else}}\n            <i style=\"height:{{width}}px;color:{{color}};margin-top:2.5px;margin-right:5px;{{image}}\"class=\"fa fa-square\"></i>\n            {{/if}}\n        {{/if}}\n      {{/if}}\n\n      {{!-- legend text --}}\n      <span style=\"color:{{fontColor}}; text-decoration:{{strike}}\" id=\"{{text}}\">{{text}}</span>\n    </li>\n  {{/each}}\n</ul>",
+                            "LegendGroups": []
+                          },
+                          "Annotations": {
+                            "ShowAnnotateControl": false,
+                            "Annotations": ""
+                          },
+                          "FileExport": {
+                            "Actions": [],
+                            "FileName": [],
+                            "ShowExportCsvButton": false,
+                            "ShowExportExcelButton": false,
+                            "ShowExportPngButton": false,
+                            "PngButton": "Export Png",
+                            "UseChartFormat": false
+                          },
+                          "OverrideRules": [],
+                          "HierarchicalRules": [],
+                          "Alignment": {
+                            "paddingLeft": 0,
+                            "paddingRight": 0,
+                            "paddingTop": 0,
+                            "paddingBottom": 0,
+                            "innerPaddingLeft": 0,
+                            "innerPaddingRight": 0,
+                            "innerPaddingTop": 0,
+                            "innerPaddingBottom": 0,
+                            "titlePaddingLeft": 0,
+                            "titlePaddingRight": 0,
+                            "titlePaddingTop": 7,
+                            "titlePaddingBottom": 7
+                          },
+                          "format": {
+                            "titleFontSize": 16,
+                            "titleHorizontal": "Center",
+                            "titleShadow": false,
+                            "tileBorderWidth": 0,
+                            "tileBorderRounding": 0,
+                            "tileBorderColor": "#000000",
+                            "tileBackgroundColor": "#000000",
+                            "tileTransparentBackground": true,
+                            "tileShadow": false
+                          },
+                          "possiblePalettes": [
+                            " ",
+                            ".palette_default",
+                            ".palette_gradient",
+                            ".palette_pastel",
+                            ".palette_colorblind"
+                          ]
+                        },
+                        "containerId": null,
+                        "components": [],
+                        "widgets": [],
+                        "definitionId": "669",
+                        "hasOnSettingsChange": true
+                      }
+                    },
+                    {
+                      "id": "1d486bdc-081e-9830-8234-0537b30235a1",
+                      "layout": {
+                        "row": 0,
+                        "column": 17,
+                        "rowSpan": 24,
+                        "colSpan": 10
+                      },
+                      "component": {
+                        "id": "7866a3bd-7e34-103d-84df-98e59b52025a",
+                        "key": "Datagrid",
+                        "options": {
+                          "version": "v2.12.0",
+                          "datagridPossibleColumns": [
+                            "date",
+                            "VAR",
+                            "queryLatency"
+                          ],
+                          "datagridPossibleHeaderColumns": [
+                            "none"
+                          ],
+                          "datagridPossibleColumnsWithItself": [
+                            "<this>",
+                            "date",
+                            "VAR",
+                            "queryLatency"
+                          ],
+                          "selectedColumnPossibleValues": [
+                            "date",
+                            "VAR",
+                            "queryLatency"
+                          ],
+                          "highlightTargetPossibleValues": [
+                            "date",
+                            "VAR",
+                            "queryLatency",
+                            "*"
+                          ],
+                          "sortingPossibleValues": [
+                            "",
+                            "date",
+                            "VAR",
+                            "queryLatency"
+                          ],
+                          "footerPossibleValues": [
+                            "None",
+                            "Average",
+                            "Count",
+                            "Sum",
+                            "WeightedAverage"
+                          ],
+                          "Basics": {
+                            "Data": {
+                              "_dashboardsType": "data",
+                              "value": "GPU"
+                            },
+                            "Filtering": "disabled",
+                            "IsFilterVisible": false,
+                            "ShowPagingControl": false,
+                            "EnableGrouping": false
+                          },
+                          "ColumnsConfiguration": [
+                            {
+                              "Field": "date",
+                              "DisplayName": "Date",
+                              "Format": "Date",
+                              "WidthWeight": 80,
+                              "MinWidthAbsolute": 80,
+                              "TextAlign": "right",
+                              "FooterWeights": "date"
+                            },
+                            {
+                              "Field": "VAR",
+                              "DisplayName": "VAR $",
+                              "Format": "Formatted Number",
+                              "Precision": 4,
+                              "WidthWeight": 140,
+                              "MinWidthAbsolute": 140,
+                              "PercentageColorOverride": "#0015ff",
+                              "TextAlign": "right",
+                              "FooterWeights": "date"
+                            },
+                            {
+                              "Field": "queryLatency",
+                              "DisplayName": "Query Latency",
+                              "WidthWeight": 80,
+                              "Hidden": true,
+                              "FooterWeights": "date"
+                            }
+                          ],
+                          "Style": {
+                            "EvenRowBackgroundColorOverride": "#ffffff",
+                            "OddRowBackgroundColorOverride": "#f4f4f4"
+                          },
+                          "Alignment": {
+                            "paddingLeft": 0,
+                            "paddingRight": 0,
+                            "paddingTop": 0,
+                            "paddingBottom": 0,
+                            "innerPaddingLeft": 0,
+                            "innerPaddingRight": 0,
+                            "innerPaddingTop": 0,
+                            "innerPaddingBottom": 0,
+                            "titlePaddingLeft": 0,
+                            "titlePaddingRight": 0
+                          },
+                          "format": {
+                            "tileBorderWidth": 0,
+                            "tileBorderRounding": 0,
+                            "tileBorderColor": "#000000",
+                            "tileBackgroundColor": "#000000",
+                            "tileTransparentBackground": true,
+                            "tileShadow": false
+                          },
+                          "FileExport": {
+                            "ShowExportCsvButton": false,
+                            "ShowExportExcelButton": false
+                          }
+                        },
+                        "containerId": null,
+                        "components": [],
+                        "widgets": [],
+                        "definitionId": "21",
+                        "hasOnSettingsChange": true
+                      }
+                    },
+                    {
+                      "id": "3675be57-01ea-e421-976f-5f34f8fab926",
+                      "layout": {
+                        "row": 0,
+                        "column": 27,
+                        "rowSpan": 24,
+                        "colSpan": 9
+                      },
+                      "component": {
+                        "id": "4e3d7178-5dc4-4b0f-dda2-c61c24bbe059",
+                        "key": "BasicComponents",
+                        "options": {
+                          "version": "v2.9.0",
+                          "Basics": {
+                            "ComponentName": "Text",
+                            "Name": "",
+                            "HtmlText": "insert text here",
+                            "Data": {
+                              "_dashboardsType": "data",
+                              "value": "GPU Latency"
+                            },
+                            "Template": "{{#each this}}\n    {{#gt percentage 1.0}}\n        <div class=\"latency-card\">\n            <div class=\"latency-value-red\">\n                {{current}}\n            </div>\n\n            <div class=\"latency-label\">\n                Query Latency\n            </div>\n\n\n            <div class=\"latency-change-red\">\n                ⮟ {{toFixed percentage 2}} of time vs baseline test: {{baseline}})\n            </div>\n\n\n    {{else}}\n\n        <div class=\"latency-card\">\n            <div class=\"latency-value\">\n                {{current}}\n            </div>\n\n            <div class=\"latency-label\">\n                Query Latency\n            </div>\n\n\n            <div class=\"latency-change\">\n                ▲ {{toFixed percentage 2}} of time vs baseline test: {{baseline}})\n            </div>\n\n    {{/gt}}\n    </div>\n{{/each}}</div>",
+                            "Theme": "Dark",
+                            "FontSize": "13",
+                            "horizontal": "Center",
+                            "vertical": "Middle",
+                            "tooltip": "",
+                            "AllowUnsafeContent": false,
+                            "version": "4.2.0s2"
+                          },
+                          "Style": {
+                            "advanced": "",
+                            "cssClasses": ""
+                          },
+                          "Alignment": {
+                            "paddingLeft": 0,
+                            "paddingRight": 0,
+                            "paddingTop": 0,
+                            "paddingBottom": 0,
+                            "innerPaddingLeft": 0,
+                            "innerPaddingRight": 0,
+                            "innerPaddingTop": 0,
+                            "innerPaddingBottom": 0,
+                            "titlePaddingLeft": 0,
+                            "titlePaddingRight": 0,
+                            "titlePaddingTop": 7,
+                            "titlePaddingBottom": 7
+                          },
+                          "format": {
+                            "titleFontSize": 16,
+                            "titleHorizontal": "Center",
+                            "titleShadow": false,
+                            "tileBorderWidth": 0,
+                            "tileBorderRounding": 0,
+                            "tileBorderColor": "#000000",
+                            "tileBackgroundColor": "#000000",
+                            "tileTransparentBackground": true,
+                            "tileShadow": false
+                          }
+                        },
+                        "containerId": null,
+                        "components": [],
+                        "widgets": [],
+                        "definitionId": "17",
+                        "hasOnSettingsChange": true
+                      }
+                    }
+                  ],
+                  "definitionId": "50",
+                  "hasOnSettingsChange": true
+                },
+                "sectionId": "section_32123"
+              },
+              {
+                "id": "6b31ffb5-0d85-d03d-988c-d6de6ed039ee",
+                "layout": {
+                  "row": null,
+                  "column": null,
+                  "rowSpan": 12,
+                  "colSpan": 6
+                },
+                "component": {
+                  "id": "9579692f-5372-130a-90d5-9aad69123e84",
+                  "key": "Panel",
+                  "options": {
+                    "version": "v2.11.0",
+                    "Basics": {
+                      "ComponentName": "panel",
+                      "Name": "",
+                      "RelativeHeight": true,
+                      "Advanced": false,
+                      "UserLayout": false,
+                      "Floatable": true,
+                      "EnableWebGLContext": false,
+                      "ColCount": 36,
+                      "RowHeight": 25,
+                      "RowCount": 24,
+                      "ExpandWidgets": "None",
+                      "Repeatable": false,
+                      "RepeatableViewstate": ""
+                    },
+                    "Style": {
+                      "advanced": "",
+                      "cssClasses": ""
+                    },
+                    "Alignment": {
+                      "paddingLeft": 0,
+                      "paddingRight": 0,
+                      "paddingTop": 0,
+                      "paddingBottom": 0,
+                      "innerPaddingLeft": 0,
+                      "innerPaddingRight": 0,
+                      "innerPaddingTop": 0,
+                      "innerPaddingBottom": 0,
+                      "titlePaddingLeft": 0,
+                      "titlePaddingRight": 0,
+                      "titlePaddingTop": 7,
+                      "titlePaddingBottom": 7
+                    },
+                    "format": {
+                      "titleFontSize": 16,
+                      "titleHorizontal": "Center",
+                      "titleShadow": false,
+                      "tileBorderWidth": 0,
+                      "tileBorderRounding": 0,
+                      "tileBorderColor": "#000000",
+                      "tileBackgroundColor": "#000000",
+                      "tileTransparentBackground": true,
+                      "tileShadow": false
+                    }
+                  },
+                  "containerId": null,
+                  "components": [],
+                  "widgets": [
+                    {
+                      "id": "40a69b29-16d5-d769-de75-b3c34cec4131",
+                      "layout": {
+                        "row": 0,
+                        "column": 0,
+                        "rowSpan": 24,
+                        "colSpan": 17
+                      },
+                      "component": {
+                        "id": "a43c5918-140d-f8b8-d46d-7c3176feaa10",
+                        "key": "ChartGL",
+                        "options": {
+                          "version": "v2.12.0",
+                          "possibleLegendGroups": [
+                            "None"
+                          ],
+                          "possiblePositions": [
+                            "Top",
+                            "Bottom",
+                            "Left",
+                            "Right"
+                          ],
+                          "Style": {
+                            "advanced": "",
+                            "cssClasses": ""
+                          },
+                          "Basics": {
+                            "Name": "",
+                            "Hover": "",
+                            "Selected": "",
+                            "Focus": "",
+                            "SelectFirstPoint": false,
+                            "RangeSelection": false,
+                            "Zoom": true,
+                            "Duration": 400,
+                            "Easing": "easeOutQuart",
+                            "TrackLoadTime": false,
+                            "LoadTime": "",
+                            "UsePatterns": false,
+                            "UseHierarchicalRules": true
+                          },
+                          "Layers": [
+                            {
+                              "possibleActionsColumns": [
+                                "None",
+                                "<thisX>",
+                                "<thisY>",
+                                "<thisName>",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleColorColumns": [
+                                "None",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleIconColumns": [
+                                "",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleRadiusData": [
+                                "Fixed Size"
+                              ],
+                              "possibleLayers": [],
+                              "possibleRulesColumns": [],
+                              "possibleXColumns": [
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleYColumns": [
+                                "*",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "possibleMultiColumns": [
+                                "",
+                                "*",
+                                "date",
+                                "VAR",
+                                "queryLatency"
+                              ],
+                              "Data": {
+                                "_dashboardsType": "data",
+                                "value": "CPU"
+                              },
+                              "PaletteTheme": " ",
+                              "Palette": [
+                                {
+                                  "type": "#0061FF"
+                                },
+                                {
+                                  "type": "#F23A66"
+                                },
+                                {
+                                  "type": "#009BAB"
+                                },
+                                {
+                                  "type": "#7647CC"
+                                },
+                                {
+                                  "type": "#FFC300"
+                                },
+                                {
+                                  "type": "#9FA3A6"
+                                },
+                                {
+                                  "type": "#003A99"
+                                },
+                                {
+                                  "type": "#A90B31"
+                                },
+                                {
+                                  "type": "#005D67"
+                                },
+                                {
+                                  "type": "#452481"
+                                }
+                              ],
+                              "Actions": [],
+                              "HighlightRules": [],
+                              "_Id": "L0",
+                              "_Type": "Bar",
+                              "possibleXAxes": [
+                                "X-Axis 1"
+                              ],
+                              "possibleYAxes": [
+                                "Y-Axis 1"
+                              ],
+                              "Name": "Layer 1",
+                              "XAxisId": "X-Axis 1",
+                              "YAxisId": "Y-Axis 1",
+                              "Opacity": 80,
+                              "LegendGroup": "None",
+                              "ColorData": "None",
+                              "ShowCurrentTick": false,
+                              "CacheStreamingData": false,
+                              "Legend": true,
+                              "Enabled": true,
+                              "Labels": {
+                                "Align": "center",
+                                "Color": "#000000",
+                                "Enabled": false,
+                                "Font": {
+                                  "Bold": false,
+                                  "Size": 12
+                                },
+                                "Frequency": 1,
+                                "Offset": "0",
+                                "Rotation": 0,
+                                "MaxLabels": 10,
+                                "Template": "{{x}}, {{toFixed y 2}}"
+                              },
+                              "XAxis": "date",
+                              "YAxis": "*",
+                              "XAxisMulti": "",
+                              "Bars": {
+                                "BarWidth": 95,
+                                "BarFixedWidth": 10,
+                                "BarWidthType": "Percentage",
+                                "BarOrientation": "Vertical",
+                                "BorderWidth": 4,
+                                "BorderOpacity": 100,
+                                "BorderPalette": [
+                                  {
+                                    "type": "#0061FF"
+                                  },
+                                  {
+                                    "type": "#F23A66"
+                                  },
+                                  {
+                                    "type": "#009BAB"
+                                  },
+                                  {
+                                    "type": "#7647CC"
+                                  },
+                                  {
+                                    "type": "#FFC300"
+                                  },
+                                  {
+                                    "type": "#9FA3A6"
+                                  },
+                                  {
+                                    "type": "#003A99"
+                                  },
+                                  {
+                                    "type": "#A90B31"
+                                  },
+                                  {
+                                    "type": "#005D67"
+                                  },
+                                  {
+                                    "type": "#452481"
+                                  }
+                                ]
+                              },
+                              "Bubbles": {}
+                            }
+                          ],
+                          "Xaxes": [
+                            {
+                              "Bounds": "",
+                              "Type": "Category",
+                              "Position": "Bottom",
+                              "Width": 0,
+                              "Ticks": 10,
+                              "Color": "",
+                              "Stacked": false,
+                              "Title": {
+                                "Display": false,
+                                "LabelString": "",
+                                "FontSize": 16
+                              },
+                              "Range": {
+                                "UseMinMax": false,
+                                "Min": "",
+                                "Max": "",
+                                "SelectionMin": "",
+                                "SelectionMax": "",
+                                "ResetToNull": true
+                              },
+                              "Gridlines": {
+                                "GridlinesOffset": false,
+                                "GridlinesColor": "",
+                                "GridlinesOpacity": 15
+                              },
+                              "Format": {
+                                "Display": true,
+                                "Rotation": 0,
+                                "BeginAtZero": false,
+                                "Format": "Number",
+                                "DateFormat": "",
+                                "Precision": 2,
+                                "FontSize": 12,
+                                "Prefix": "",
+                                "Suffix": "",
+                                "HideTrailingZeroes": false,
+                                "MultiAxis": []
+                              },
+                              "FilterUnique": true,
+                              "Sort": false
+                            }
+                          ],
+                          "Yaxes": [
+                            {
+                              "Bounds": "",
+                              "Type": "Linear",
+                              "Position": "Left",
+                              "Width": 0,
+                              "Ticks": 10,
+                              "Color": "",
+                              "Stacked": false,
+                              "Title": {
+                                "Display": true,
+                                "LabelString": "Value At Risk $",
+                                "FontSize": 16
+                              },
+                              "Range": {
+                                "UseMinMax": false,
+                                "Min": "",
+                                "Max": "",
+                                "SelectionMin": "",
+                                "SelectionMax": "",
+                                "ResetToNull": true
+                              },
+                              "Gridlines": {
+                                "GridlinesOffset": false,
+                                "GridlinesColor": "",
+                                "GridlinesOpacity": 15
+                              },
+                              "Format": {
+                                "Display": true,
+                                "Rotation": 0,
+                                "BeginAtZero": false,
+                                "Format": "Smart Number",
+                                "DateFormat": "",
+                                "Precision": 2,
+                                "FontSize": 12,
+                                "Prefix": "",
+                                "Suffix": "",
+                                "HideTrailingZeroes": false
+                              }
+                            }
+                          ],
+                          "Overlay": {
+                            "ShowCrosshairs": true,
+                            "ShowCoordinates": true,
+                            "SnapToPoint": true,
+                            "UseCustomTooltip": false,
+                            "CustomTooltip": "<table><thead><tr><th>{{this.0.xAxis}}</th><th></th></tr></thead><tbody>{{#each this}}<tr><td width=\"{{width}}\"><i class=\"{{icon}}\" style=\"color:{{color}}; {{image}};\"></i> {{name}}: </td><td>{{yAxis}}</td></tr>{{/each}}</tbody></table>",
+                            "ShowAllLayers": true,
+                            "ShowAllPoints": false,
+                            "GroupByLayer": false
+                          },
+                          "Legend": {
+                            "Position": "Top",
+                            "UseCustomLegend": false,
+                            "CustomLegend": "\n<ul class=\"chartgl-legend\">\n  {{#each this}}\n    {{!-- legend color --}}\n    <li>\n      {{#if icon}}\n        <i style=\"height:{{width}}px;color:{{color}};margin-top:2.5px;margin-right:5px;{{image}}\"class=\"fa {{icon}}\"></i>\n      {{else}}  \n        {{#if bullColor}}\n          <span style=\"margin-right:5px;\">  \n            <i style=\"font-size: 16px;color:{{color}};margin-top:0;\" class=\"fa fa-ellipsis-v\"></i>\n            <i style=\"font-size: 8px;margin-left:-5px;color:{{bullColor}};margin-top:3px;position: absolute;\"class=\"fa fa-square\"></i>\n          </span>\n        {{else}}\n          {{#if isHeatmap}}\n            <svg style=\"background:{{color}}; border-radius:2px;width:{{width}}px; height:{{width}}px;margin-top:2px;margin-right:5px;{{image}}\"class=\"fa fa-square\"></svg>\n          {{else}}\n            <i style=\"height:{{width}}px;color:{{color}};margin-top:2.5px;margin-right:5px;{{image}}\"class=\"fa fa-square\"></i>\n            {{/if}}\n        {{/if}}\n      {{/if}}\n\n      {{!-- legend text --}}\n      <span style=\"color:{{fontColor}}; text-decoration:{{strike}}\" id=\"{{text}}\">{{text}}</span>\n    </li>\n  {{/each}}\n</ul>",
+                            "LegendGroups": []
+                          },
+                          "Annotations": {
+                            "ShowAnnotateControl": false,
+                            "Annotations": ""
+                          },
+                          "FileExport": {
+                            "Actions": [],
+                            "FileName": [],
+                            "ShowExportCsvButton": false,
+                            "ShowExportExcelButton": false,
+                            "ShowExportPngButton": false,
+                            "PngButton": "Export Png",
+                            "UseChartFormat": false
+                          },
+                          "OverrideRules": [],
+                          "HierarchicalRules": [],
+                          "Alignment": {
+                            "paddingLeft": 0,
+                            "paddingRight": 0,
+                            "paddingTop": 0,
+                            "paddingBottom": 0,
+                            "innerPaddingLeft": 0,
+                            "innerPaddingRight": 0,
+                            "innerPaddingTop": 0,
+                            "innerPaddingBottom": 0,
+                            "titlePaddingLeft": 0,
+                            "titlePaddingRight": 0,
+                            "titlePaddingTop": 7,
+                            "titlePaddingBottom": 7
+                          },
+                          "format": {
+                            "titleFontSize": 16,
+                            "titleHorizontal": "Center",
+                            "titleShadow": false,
+                            "tileBorderWidth": 0,
+                            "tileBorderRounding": 0,
+                            "tileBorderColor": "#000000",
+                            "tileBackgroundColor": "#000000",
+                            "tileTransparentBackground": true,
+                            "tileShadow": false
+                          },
+                          "possiblePalettes": [
+                            " ",
+                            ".palette_default",
+                            ".palette_gradient",
+                            ".palette_pastel",
+                            ".palette_colorblind"
+                          ]
+                        },
+                        "containerId": null,
+                        "components": [],
+                        "widgets": [],
+                        "definitionId": "669",
+                        "hasOnSettingsChange": true
+                      }
+                    },
+                    {
+                      "id": "4b2e6a6e-f4eb-7a32-eff7-deed367aac4a",
+                      "layout": {
+                        "row": 0,
+                        "column": 17,
+                        "rowSpan": 24,
+                        "colSpan": 10
+                      },
+                      "component": {
+                        "id": "9cc761ad-772f-1f0c-afaa-9b32ccfda737",
+                        "key": "Datagrid",
+                        "options": {
+                          "version": "v2.12.0",
+                          "datagridPossibleColumns": [
+                            "date",
+                            "VAR",
+                            "queryLatency"
+                          ],
+                          "datagridPossibleHeaderColumns": [
+                            "none"
+                          ],
+                          "datagridPossibleColumnsWithItself": [
+                            "<this>",
+                            "date",
+                            "VAR",
+                            "queryLatency"
+                          ],
+                          "selectedColumnPossibleValues": [
+                            "date",
+                            "VAR",
+                            "queryLatency"
+                          ],
+                          "highlightTargetPossibleValues": [
+                            "date",
+                            "VAR",
+                            "queryLatency",
+                            "*"
+                          ],
+                          "sortingPossibleValues": [
+                            "",
+                            "date",
+                            "VAR",
+                            "queryLatency"
+                          ],
+                          "footerPossibleValues": [
+                            "None",
+                            "Average",
+                            "Count",
+                            "Sum",
+                            "WeightedAverage"
+                          ],
+                          "Basics": {
+                            "Data": {
+                              "_dashboardsType": "data",
+                              "value": "CPU"
+                            },
+                            "Filtering": "disabled",
+                            "IsFilterVisible": false,
+                            "ShowPagingControl": false,
+                            "EnableGrouping": false
+                          },
+                          "ColumnsConfiguration": [
+                            {
+                              "Field": "date",
+                              "DisplayName": "Date",
+                              "Format": "Date",
+                              "WidthWeight": 80,
+                              "MinWidthAbsolute": 80,
+                              "TextAlign": "right",
+                              "FooterWeights": "date"
+                            },
+                            {
+                              "Field": "VAR",
+                              "DisplayName": "VAR $",
+                              "Format": "Formatted Number",
+                              "Precision": 4,
+                              "WidthWeight": 140,
+                              "MinWidthAbsolute": 140,
+                              "TextAlign": "right",
+                              "FooterWeights": "date"
+                            },
+                            {
+                              "Field": "queryLatency",
+                              "DisplayName": "Query Latency",
+                              "WidthWeight": 80,
+                              "Hidden": true,
+                              "FooterWeights": "date"
+                            }
+                          ],
+                          "Style": {
+                            "EvenRowBackgroundColorOverride": "#ffffff",
+                            "OddRowBackgroundColorOverride": "#f4f4f4"
+                          },
+                          "Alignment": {
+                            "paddingLeft": 0,
+                            "paddingRight": 0,
+                            "paddingTop": 0,
+                            "paddingBottom": 0,
+                            "innerPaddingLeft": 0,
+                            "innerPaddingRight": 0,
+                            "innerPaddingTop": 0,
+                            "innerPaddingBottom": 0,
+                            "titlePaddingLeft": 0,
+                            "titlePaddingRight": 0
+                          },
+                          "format": {
+                            "tileBorderWidth": 0,
+                            "tileBorderRounding": 0,
+                            "tileBorderColor": "#000000",
+                            "tileBackgroundColor": "#000000",
+                            "tileTransparentBackground": true,
+                            "tileShadow": false
+                          },
+                          "FileExport": {
+                            "ShowExportCsvButton": false,
+                            "ShowExportExcelButton": false
+                          }
+                        },
+                        "containerId": null,
+                        "components": [],
+                        "widgets": [],
+                        "definitionId": "21",
+                        "hasOnSettingsChange": true
+                      }
+                    },
+                    {
+                      "id": "7df4dde5-1d78-6e78-bf10-8e84b5d24f8b",
+                      "layout": {
+                        "row": 0,
+                        "column": 27,
+                        "rowSpan": 24,
+                        "colSpan": 9
+                      },
+                      "component": {
+                        "id": "93005b00-5e7c-c046-2a26-5ee3d296d3ca",
+                        "key": "BasicComponents",
+                        "options": {
+                          "version": "v2.9.0",
+                          "Basics": {
+                            "ComponentName": "Text",
+                            "Name": "",
+                            "HtmlText": "insert text here",
+                            "Data": {
+                              "_dashboardsType": "data",
+                              "value": "CPU Latency"
+                            },
+                            "Template": "{{#each this}}\n    {{#gt percentage 1.0}}\n        <div class=\"latency-card\">\n            <div class=\"latency-value-red\">\n                {{current}}\n            </div>\n\n            <div class=\"latency-label\">\n                Query Latency\n            </div>\n\n\n            <div class=\"latency-change-red\">\n                ⮟ {{toFixed percentage 2}} of time vs baseline test: {{baseline}})\n            </div>\n\n\n    {{else}}\n\n        <div class=\"latency-card\">\n            <div class=\"latency-value\">\n                {{current}}\n            </div>\n\n            <div class=\"latency-label\">\n                Query Latency\n            </div>\n\n\n            <div class=\"latency-change\">\n                ▲ {{toFixed percentage 2}} of time vs baseline test: {{baseline}})\n            </div>\n\n    {{/gt}}\n    </div>\n{{/each}}</div>",
+                            "Theme": "Dark",
+                            "FontSize": "13",
+                            "horizontal": "Center",
+                            "vertical": "Middle",
+                            "tooltip": "",
+                            "AllowUnsafeContent": false,
+                            "version": "4.2.0s2"
+                          },
+                          "Style": {
+                            "advanced": "",
+                            "cssClasses": ""
+                          },
+                          "Alignment": {
+                            "paddingLeft": 0,
+                            "paddingRight": 0,
+                            "paddingTop": 0,
+                            "paddingBottom": 0,
+                            "innerPaddingLeft": 0,
+                            "innerPaddingRight": 0,
+                            "innerPaddingTop": 0,
+                            "innerPaddingBottom": 0,
+                            "titlePaddingLeft": 0,
+                            "titlePaddingRight": 0,
+                            "titlePaddingTop": 7,
+                            "titlePaddingBottom": 7
+                          },
+                          "format": {
+                            "titleFontSize": 16,
+                            "titleHorizontal": "Center",
+                            "titleShadow": false,
+                            "tileBorderWidth": 0,
+                            "tileBorderRounding": 0,
+                            "tileBorderColor": "#000000",
+                            "tileBackgroundColor": "#000000",
+                            "tileTransparentBackground": true,
+                            "tileShadow": false
+                          }
+                        },
+                        "containerId": null,
+                        "components": [],
+                        "widgets": [],
+                        "definitionId": "17",
+                        "hasOnSettingsChange": true
+                      }
+                    }
+                  ],
+                  "definitionId": "50",
+                  "hasOnSettingsChange": true
+                },
+                "sectionId": "section_32138"
+              },
+              {
+                "id": "d4ae0781-cbc0-1476-62dc-05c1b99d9c0b",
+                "layout": {
+                  "row": null,
+                  "column": null,
+                  "rowSpan": 12,
+                  "colSpan": 6
+                },
+                "component": {
+                  "id": "8bd684fe-31c1-592f-990d-7102f7c55e0c",
+                  "key": "ChartGL",
+                  "options": {
+                    "version": "v2.12.0",
+                    "possibleLegendGroups": [
+                      "None"
+                    ],
+                    "possiblePositions": [
+                      "Top",
+                      "Bottom",
+                      "Left",
+                      "Right"
+                    ],
+                    "Style": {
+                      "advanced": "",
+                      "cssClasses": ""
+                    },
+                    "Basics": {
+                      "Name": "",
+                      "Hover": "",
+                      "Selected": "",
+                      "Focus": "",
+                      "SelectFirstPoint": false,
+                      "RangeSelection": false,
+                      "Zoom": true,
+                      "Duration": 400,
+                      "Easing": "easeOutQuart",
+                      "TrackLoadTime": false,
+                      "LoadTime": "",
+                      "UsePatterns": false,
+                      "UseHierarchicalRules": true
+                    },
+                    "Layers": [
+                      {
+                        "possibleActionsColumns": [
+                          "None",
+                          "<thisX>",
+                          "<thisY>",
+                          "<thisName>",
+                          "x",
+                          "GPU"
+                        ],
+                        "possibleColorColumns": [
+                          "None",
+                          "x",
+                          "GPU"
+                        ],
+                        "possibleIconColumns": [
+                          "",
+                          "x",
+                          "GPU"
+                        ],
+                        "possibleRadiusData": [
+                          "Fixed Size",
+                          "x",
+                          "cpu",
+                          "gpu"
+                        ],
+                        "possibleLayers": [],
+                        "possibleRulesColumns": [],
+                        "possibleXColumns": [
+                          "x",
+                          "GPU"
+                        ],
+                        "possibleYColumns": [
+                          "*",
+                          "x",
+                          "GPU"
+                        ],
+                        "possibleMultiColumns": [
+                          "",
+                          "*",
+                          "x",
+                          "GPU"
+                        ],
+                        "Data": {
+                          "_dashboardsType": "data",
+                          "value": "Test"
+                        },
+                        "PaletteTheme": " ",
+                        "Palette": [
+                          {
+                            "type": "#0061FF"
+                          },
+                          {
+                            "type": "#F23A66"
+                          },
+                          {
+                            "type": "#009BAB"
+                          },
+                          {
+                            "type": "#7647CC"
+                          },
+                          {
+                            "type": "#FFC300"
+                          },
+                          {
+                            "type": "#9FA3A6"
+                          },
+                          {
+                            "type": "#003A99"
+                          },
+                          {
+                            "type": "#A90B31"
+                          },
+                          {
+                            "type": "#005D67"
+                          },
+                          {
+                            "type": "#452481"
+                          }
+                        ],
+                        "Actions": [],
+                        "HighlightRules": [],
+                        "_Id": "L0",
+                        "_Type": "Bar",
+                        "possibleXAxes": [
+                          "X-Axis 1"
+                        ],
+                        "possibleYAxes": [
+                          "Y-Axis 1"
+                        ],
+                        "Name": "GPU",
+                        "XAxisId": "X-Axis 1",
+                        "YAxisId": "Y-Axis 1",
+                        "Color": "#0061FF",
+                        "Opacity": 80,
+                        "LegendGroup": "None",
+                        "ColorData": "None",
+                        "ShowCurrentTick": false,
+                        "CacheStreamingData": false,
+                        "Legend": true,
+                        "Enabled": true,
+                        "Labels": {
+                          "Align": "center",
+                          "Color": "#000000",
+                          "Enabled": false,
+                          "Font": {
+                            "Bold": false,
+                            "Size": 12
+                          },
+                          "Frequency": 1,
+                          "Offset": "0",
+                          "Rotation": 0,
+                          "MaxLabels": 10,
+                          "Template": "{{x}}, {{toFixed y 2}}"
+                        },
+                        "XAxis": "x",
+                        "YAxis": "GPU",
+                        "XAxisMulti": "",
+                        "Bars": {
+                          "BarWidth": 95,
+                          "BarFixedWidth": 10,
+                          "BarWidthType": "Percentage",
+                          "BarOrientation": "Vertical",
+                          "BorderWidth": 0,
+                          "BorderOpacity": 100,
+                          "BorderColor": "#0061FF",
+                          "BorderPalette": [
+                            {
+                              "type": "#0061FF"
+                            },
+                            {
+                              "type": "#F23A66"
+                            },
+                            {
+                              "type": "#009BAB"
+                            },
+                            {
+                              "type": "#7647CC"
+                            },
+                            {
+                              "type": "#FFC300"
+                            },
+                            {
+                              "type": "#9FA3A6"
+                            },
+                            {
+                              "type": "#003A99"
+                            },
+                            {
+                              "type": "#A90B31"
+                            },
+                            {
+                              "type": "#005D67"
+                            },
+                            {
+                              "type": "#452481"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "possibleActionsColumns": [
+                          "None",
+                          "<thisX>",
+                          "<thisY>",
+                          "<thisName>",
+                          "x",
+                          "CPU"
+                        ],
+                        "possibleColorColumns": [
+                          "None",
+                          "x",
+                          "CPU"
+                        ],
+                        "possibleIconColumns": [
+                          "",
+                          "x",
+                          "CPU"
+                        ],
+                        "possibleRadiusData": [],
+                        "possibleLayers": [],
+                        "possibleRulesColumns": [],
+                        "possibleXColumns": [
+                          "x",
+                          "CPU"
+                        ],
+                        "possibleYColumns": [
+                          "*",
+                          "x",
+                          "CPU"
+                        ],
+                        "possibleMultiColumns": [
+                          "",
+                          "*",
+                          "x",
+                          "CPU"
+                        ],
+                        "Data": {
+                          "_dashboardsType": "data",
+                          "value": "Test copy"
+                        },
+                        "PaletteTheme": " ",
+                        "Palette": [
+                          {
+                            "type": "#0061FF"
+                          },
+                          {
+                            "type": "#F23A66"
+                          },
+                          {
+                            "type": "#009BAB"
+                          },
+                          {
+                            "type": "#7647CC"
+                          },
+                          {
+                            "type": "#FFC300"
+                          },
+                          {
+                            "type": "#9FA3A6"
+                          },
+                          {
+                            "type": "#003A99"
+                          },
+                          {
+                            "type": "#A90B31"
+                          },
+                          {
+                            "type": "#005D67"
+                          },
+                          {
+                            "type": "#452481"
+                          }
+                        ],
+                        "Actions": [],
+                        "HighlightRules": [],
+                        "_Id": "L1",
+                        "_Type": "Bar",
+                        "possibleXAxes": [
+                          "X-Axis 1"
+                        ],
+                        "possibleYAxes": [
+                          "Y-Axis 1"
+                        ],
+                        "Name": "CPU",
+                        "XAxisId": "X-Axis 1",
+                        "YAxisId": "Y-Axis 1",
+                        "Color": "#ff0009",
+                        "Opacity": 80,
+                        "LegendGroup": "None",
+                        "ColorData": "None",
+                        "ShowCurrentTick": false,
+                        "CacheStreamingData": false,
+                        "Legend": true,
+                        "Enabled": true,
+                        "Labels": {
+                          "Align": "center",
+                          "Color": "#000000",
+                          "Enabled": false,
+                          "Font": {
+                            "Bold": false,
+                            "Size": 12
+                          },
+                          "Frequency": 1,
+                          "Offset": "0",
+                          "Rotation": 0,
+                          "MaxLabels": 10,
+                          "Template": "{{x}}, {{toFixed y 2}}"
+                        },
+                        "XAxis": "x",
+                        "YAxis": "CPU",
+                        "XAxisMulti": "",
+                        "Bars": {
+                          "BarWidth": 95,
+                          "BarFixedWidth": 10,
+                          "BarWidthType": "Percentage",
+                          "BarOrientation": "Vertical",
+                          "BorderWidth": 0,
+                          "BorderOpacity": 100,
+                          "BorderColor": "#0061FF",
+                          "BorderPalette": [
+                            {
+                              "type": "#0061FF"
+                            },
+                            {
+                              "type": "#F23A66"
+                            },
+                            {
+                              "type": "#009BAB"
+                            },
+                            {
+                              "type": "#7647CC"
+                            },
+                            {
+                              "type": "#FFC300"
+                            },
+                            {
+                              "type": "#9FA3A6"
+                            },
+                            {
+                              "type": "#003A99"
+                            },
+                            {
+                              "type": "#A90B31"
+                            },
+                            {
+                              "type": "#005D67"
+                            },
+                            {
+                              "type": "#452481"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "Xaxes": [
+                      {
+                        "Bounds": "",
+                        "Type": "Linear",
+                        "Position": "Bottom",
+                        "Width": 0,
+                        "Ticks": 10,
+                        "Color": "",
+                        "Stacked": false,
+                        "Title": {
+                          "Display": true,
+                          "LabelString": "Iterations",
+                          "FontSize": 16
+                        },
+                        "Range": {
+                          "UseMinMax": false,
+                          "Min": "",
+                          "Max": "",
+                          "SelectionMin": "",
+                          "SelectionMax": "",
+                          "ResetToNull": true
+                        },
+                        "Gridlines": {
+                          "GridlinesOffset": false,
+                          "GridlinesColor": "",
+                          "GridlinesOpacity": 15
+                        },
+                        "Format": {
+                          "Display": true,
+                          "Rotation": 0,
+                          "BeginAtZero": false,
+                          "Format": "Number",
+                          "DateFormat": "",
+                          "Precision": 2,
+                          "FontSize": 12,
+                          "Prefix": "",
+                          "Suffix": "",
+                          "HideTrailingZeroes": false,
+                          "MultiAxis": []
+                        }
+                      }
+                    ],
+                    "Yaxes": [
+                      {
+                        "Bounds": "",
+                        "Type": "Linear",
+                        "Position": "Left",
+                        "Width": 0,
+                        "Ticks": 10,
+                        "Color": "",
+                        "Stacked": false,
+                        "Title": {
+                          "Display": true,
+                          "LabelString": "Milli seconds",
+                          "FontSize": 16
+                        },
+                        "Range": {
+                          "UseMinMax": false,
+                          "Min": "",
+                          "Max": "",
+                          "SelectionMin": "",
+                          "SelectionMax": "",
+                          "ResetToNull": true
+                        },
+                        "Gridlines": {
+                          "GridlinesOffset": false,
+                          "GridlinesColor": "",
+                          "GridlinesOpacity": 15
+                        },
+                        "Format": {
+                          "Display": true,
+                          "Rotation": 0,
+                          "BeginAtZero": false,
+                          "Format": "Smart Number",
+                          "DateFormat": "",
+                          "Precision": 2,
+                          "FontSize": 12,
+                          "Prefix": "",
+                          "Suffix": "",
+                          "HideTrailingZeroes": false
+                        }
+                      }
+                    ],
+                    "Overlay": {
+                      "ShowCrosshairs": true,
+                      "ShowCoordinates": true,
+                      "SnapToPoint": true,
+                      "UseCustomTooltip": false,
+                      "CustomTooltip": "<table><thead><tr><th>{{this.0.xAxis}}</th><th></th></tr></thead><tbody>{{#each this}}<tr><td width=\"{{width}}\"><i class=\"{{icon}}\" style=\"color:{{color}}; {{image}};\"></i> {{name}}: </td><td>{{yAxis}}</td></tr>{{/each}}</tbody></table>",
+                      "ShowAllLayers": true,
+                      "ShowAllPoints": false,
+                      "GroupByLayer": false
+                    },
+                    "Legend": {
+                      "Position": "Top",
+                      "UseCustomLegend": false,
+                      "CustomLegend": "\n<ul class=\"chartgl-legend\">\n  {{#each this}}\n    {{!-- legend color --}}\n    <li>\n      {{#if icon}}\n        <i style=\"height:{{width}}px;color:{{color}};margin-top:2.5px;margin-right:5px;{{image}}\"class=\"fa {{icon}}\"></i>\n      {{else}}  \n        {{#if bullColor}}\n          <span style=\"margin-right:5px;\">  \n            <i style=\"font-size: 16px;color:{{color}};margin-top:0;\" class=\"fa fa-ellipsis-v\"></i>\n            <i style=\"font-size: 8px;margin-left:-5px;color:{{bullColor}};margin-top:3px;position: absolute;\"class=\"fa fa-square\"></i>\n          </span>\n        {{else}}\n          {{#if isHeatmap}}\n            <svg style=\"background:{{color}}; border-radius:2px;width:{{width}}px; height:{{width}}px;margin-top:2px;margin-right:5px;{{image}}\"class=\"fa fa-square\"></svg>\n          {{else}}\n            <i style=\"height:{{width}}px;color:{{color}};margin-top:2.5px;margin-right:5px;{{image}}\"class=\"fa fa-square\"></i>\n            {{/if}}\n        {{/if}}\n      {{/if}}\n\n      {{!-- legend text --}}\n      <span style=\"color:{{fontColor}}; text-decoration:{{strike}}\" id=\"{{text}}\">{{text}}</span>\n    </li>\n  {{/each}}\n</ul>",
+                      "LegendGroups": []
+                    },
+                    "Annotations": {
+                      "ShowAnnotateControl": false,
+                      "Annotations": ""
+                    },
+                    "FileExport": {
+                      "Actions": [],
+                      "FileName": [],
+                      "ShowExportCsvButton": false,
+                      "ShowExportExcelButton": false,
+                      "ShowExportPngButton": false,
+                      "PngButton": "Export Png",
+                      "UseChartFormat": false
+                    },
+                    "OverrideRules": [],
+                    "HierarchicalRules": [],
+                    "Alignment": {
+                      "paddingLeft": 0,
+                      "paddingRight": 0,
+                      "paddingTop": 0,
+                      "paddingBottom": 0,
+                      "innerPaddingLeft": 0,
+                      "innerPaddingRight": 0,
+                      "innerPaddingTop": 0,
+                      "innerPaddingBottom": 0,
+                      "titlePaddingLeft": 0,
+                      "titlePaddingRight": 0,
+                      "titlePaddingTop": 7,
+                      "titlePaddingBottom": 7
+                    },
+                    "format": {
+                      "titleFontSize": 16,
+                      "titleHorizontal": "Center",
+                      "titleShadow": false,
+                      "tileBorderWidth": 0,
+                      "tileBorderRounding": 0,
+                      "tileBorderColor": "#000000",
+                      "tileBackgroundColor": "#000000",
+                      "tileTransparentBackground": true,
+                      "tileShadow": false
+                    },
+                    "possiblePalettes": [
+                      " ",
+                      ".palette_default",
+                      ".palette_gradient",
+                      ".palette_pastel",
+                      ".palette_colorblind"
+                    ]
+                  },
+                  "containerId": null,
+                  "components": [],
+                  "widgets": [],
+                  "definitionId": "669",
+                  "hasOnSettingsChange": true
+                },
+                "sectionId": "section_32153"
+              }
+            ],
+            "definitionId": "56",
+            "hasOnSettingsChange": true
+          }
+        }
+      ],
+      "relativeHeight": true,
+      "rowCount": 38,
+      "rowHeight": 25,
+      "colCount": 12,
+      "floatable": false,
+      "isDefault": true
+    }
+  ],
+  "popups": [],
+  "tags": [
+    "defaultdash"
+  ],
+  "dashboardTheme": "Light",
+  "themeSwitchable": false,
+  "saveTimestamp": null,
+  "relativeHeight": true,
+  "rowCount": 38,
+  "rowHeight": 25,
+  "colCount": 12,
+  "floatable": false,
+  "viewState": {
+    "selected": {
+      "_viewType": true,
+      "_default": "0",
+      "_type": "symbol"
+    },
+    ".settings": {},
+    "path": {
+      "_viewType": true,
+      "_default": "/dashboards/theme/kxdemo/assets/",
+      "_type": "symbol"
+    },
+    "_settings": {
+      "dashboardUser": {
+        "_viewType": true,
+        "_type": "symbol",
+        "_default": ""
+      },
+      "dashboardTimezone": {
+        "_viewType": true,
+        "_type": "symbol",
+        "_default": ""
+      },
+      "dashboardUrl": {
+        "_viewType": true,
+        "_type": "string",
+        "_default": ""
+      },
+      "dashboardTitle": {
+        "_viewType": true,
+        "_type": "symbol",
+        "_default": ""
+      },
+      "dashboardStartTimestamp": {
+        "_viewType": true,
+        "_type": "timestamp",
+        "_default": "",
+        "_rolling": true
+      },
+      "dashboardAvailableMemoryThreshold": {
+        "_viewType": true,
+        "_type": "int",
+        "_default": 0
+      }
+    },
+    "blank": {
+      "level": {
+        "_viewType": true,
+        "_type": "float",
+        "_default": 95
+      },
+      "risk": {
+        "_viewType": true,
+        "_type": "long",
+        "_default": "1"
+      },
+      "startDate": {
+        "_viewType": true,
+        "_type": "date",
+        "_default": "2025-01-01"
+      },
+      "endDate": {
+        "_viewType": true,
+        "_type": "date",
+        "_default": "2025-01-05"
+      }
+    },
+    "Form": {
+      "level": {
+        "_viewType": true,
+        "_type": "float",
+        "_default": 95
+      },
+      "riskGroup": {
+        "_viewType": true,
+        "_type": "long",
+        "_default": "1"
+      },
+      "startDate": {
+        "_viewType": true,
+        "_type": "date",
+        "_default": "2025-01-01"
+      },
+      "endDate": {
+        "_viewType": true,
+        "_type": "date",
+        "_default": "2025-01-05"
+      },
+      "risk": {
+        "_viewType": true,
+        "_type": "long",
+        "_default": "1"
+      }
+    }
+  },
+  "data": {
+    "blank": {
+      "_pagingType": "NONE",
+      "_autoExecute": true,
+      "_autoExec": true,
+      "_columns": [],
+      "_dataType": "analytic",
+      "_dataSource": "kdb",
+      "_connection": "gpuvarbackend",
+      "_connection_Viewstate": "",
+      "_mappings": {},
+      "_maxRows": 2000,
+      "_subscriptionType": "static",
+      "_subscriptionInterval": 3,
+      "_layout": [
+        {
+          "isExpanded": true,
+          "weight": 2
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": true,
+          "weight": 0
+        },
+        {
+          "isExpanded": false,
+          "weight": 2
+        }
+      ],
+      "_selectedAnalytic": "fcpu2",
+      "_analyticParams": [
+        {
+          "id": "level",
+          "name": "level",
+          "type": "float",
+          "description": "",
+          "required": false,
+          "value": "<%blank/level%>",
+          "isViewState": true
+        },
+        {
+          "id": "risk",
+          "name": "risk",
+          "type": "long",
+          "description": "",
+          "required": false,
+          "value": "<%blank/risk%>",
+          "isViewState": true
+        },
+        {
+          "id": "startDate",
+          "name": "startDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%blank/startDate%>",
+          "isViewState": true
+        },
+        {
+          "id": "endDate",
+          "name": "endDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%blank/endDate%>",
+          "isViewState": true
+        }
+      ],
+      "_analyticParameters": [
+        {
+          "id": "level",
+          "name": "level",
+          "type": "float",
+          "description": "",
+          "required": false,
+          "value": "<%blank/level%>",
+          "isViewState": true
+        },
+        {
+          "id": "risk",
+          "name": "risk",
+          "type": "long",
+          "description": "",
+          "required": false,
+          "value": "<%blank/risk%>",
+          "isViewState": true
+        },
+        {
+          "id": "startDate",
+          "name": "startDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%blank/startDate%>",
+          "isViewState": true
+        },
+        {
+          "id": "endDate",
+          "name": "endDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%blank/endDate%>",
+          "isViewState": true
+        }
+      ],
+      "_subscriptionKey": "",
+      "_isStreamingSubscription": false,
+      "_hasUpdateQuery": false,
+      "_updateQueryString": "",
+      "_updateType": "query",
+      "_pageSize": 2000,
+      "_serverPaging": false
+    },
+    "Form": {
+      "_pagingType": "NONE",
+      "_autoExecute": true,
+      "_autoExec": true,
+      "_columns": [],
+      "_dataType": "query",
+      "_dataSource": "kdb",
+      "_connection": "gpuvarbackend",
+      "_connection_Viewstate": "",
+      "_mappings": {
+        "key": "date",
+        "mappings": {},
+        "value": "riskGroup"
+      },
+      "_maxRows": 2000,
+      "_subscriptionType": "static",
+      "_subscriptionInterval": 3,
+      "_layout": [
+        {
+          "isExpanded": true,
+          "weight": 2
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": true,
+          "weight": 1
+        },
+        {
+          "isExpanded": true,
+          "weight": 0
+        },
+        {
+          "isExpanded": false,
+          "weight": 2
+        }
+      ],
+      "_queryString": "{[level;portfolio;startDate;endDate]}",
+      "_queryParams": [
+        {
+          "name": "level",
+          "index": 0,
+          "type": "float",
+          "value": "<%Form/level%>",
+          "IsKdbParam": true,
+          "isViewState": true
+        },
+        {
+          "name": "portfolio",
+          "index": 1,
+          "type": "long",
+          "value": "<%Form/riskGroup%>",
+          "IsKdbParam": true,
+          "isViewState": true
+        },
+        {
+          "name": "startDate",
+          "index": 2,
+          "type": "date",
+          "value": "<%Form/startDate%>",
+          "IsKdbParam": true,
+          "isViewState": true
+        },
+        {
+          "name": "endDate",
+          "index": 3,
+          "type": "date",
+          "value": "<%Form/endDate%>",
+          "IsKdbParam": true,
+          "isViewState": true
+        }
+      ],
+      "_subscriptionKey": "",
+      "_hasUpdateQuery": true,
+      "_updateQueryParams": [],
+      "_updateQueryString": "{[dgAdd;dgUpd;dgDel]\n  / this sample requires keyed table\n  / always use unique key (id), 'Force Reset': checked\n\n  /testTable:: `id xkey ([] id:`int$();name:`symbol$();note1:`symbol$());\n  /`testTable upsert(0i;`dummy;`);\n  /testTable\n\n    availablePK: 1 + exec max id from testTable;\n\n    $[((count dgUpd)>0);`testTable upsert flip dgUpd;];\n    $[((count dgDel)>0);delete from `testTable where id in (dgDel[`id]);];\n\n    /generate unique ids for new items\n    addedCount: count dgAdd[`id];\n    dgAdd[`id]:(availablePK + til addedCount);\n    $[((count dgAdd)>0);`testTable upsert flip dgAdd;];\n}",
+      "_updateType": "query",
+      "_pageSize": 2000,
+      "_serverPaging": false
+    },
+    "GPU": {
+      "_autoExec": true,
+      "_autoExecute": false,
+      "_columns": [
+        "date",
+        "VAR",
+        "queryLatency"
+      ],
+      "_dataType": "analytic",
+      "_dataSource": "kdb",
+      "_connection": "gpuvarbackend",
+      "_connection_Viewstate": "",
+      "_mappings": {
+        "key": "date",
+        "mappings": {},
+        "value": "VAR"
+      },
+      "_maxRows": 2000,
+      "_forceReset": true,
+      "_subscriptionType": "static",
+      "_subscriptionInterval": 3,
+      "_layout": [
+        {
+          "isExpanded": true,
+          "weight": 2
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": true,
+          "weight": 0
+        },
+        {
+          "isExpanded": false,
+          "weight": 2
+        }
+      ],
+      "_selectedAnalytic": "fgpu2",
+      "_analyticParams": [
+        {
+          "id": "level",
+          "name": "level",
+          "type": "float",
+          "description": "",
+          "required": false,
+          "value": "<%Form/level%>",
+          "isViewState": true
+        },
+        {
+          "id": "risk",
+          "name": "risk",
+          "type": "long",
+          "description": "",
+          "required": false,
+          "value": "<%Form/riskGroup%>",
+          "isViewState": true
+        },
+        {
+          "id": "startDate",
+          "name": "startDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%Form/startDate%>",
+          "isViewState": true
+        },
+        {
+          "id": "endDate",
+          "name": "endDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%Form/endDate%>",
+          "isViewState": true
+        }
+      ],
+      "_analyticParameters": [
+        {
+          "id": "level",
+          "name": "level",
+          "type": "float",
+          "description": "",
+          "required": false,
+          "value": "<%Form/level%>",
+          "isViewState": true
+        },
+        {
+          "id": "risk",
+          "name": "risk",
+          "type": "long",
+          "description": "",
+          "required": false,
+          "value": "<%Form/riskGroup%>",
+          "isViewState": true
+        },
+        {
+          "id": "startDate",
+          "name": "startDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%Form/startDate%>",
+          "isViewState": true
+        },
+        {
+          "id": "endDate",
+          "name": "endDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%Form/endDate%>",
+          "isViewState": true
+        }
+      ],
+      "_streamingParameters": {
+        "_dashboardsType": "viewstate",
+        "value": "GPU/_streamingParameters"
+      },
+      "_subscriptionKey": "",
+      "_isStreamingSubscription": false,
+      "_hasUpdateQuery": false,
+      "_updateQueryString": "",
+      "_updateType": "query",
+      "_pageSize": 2000,
+      "_serverPaging": false
+    },
+    "GPU Latency": {
+      "_pagingType": "NONE",
+      "_autoExecute": true,
+      "_autoExec": true,
+      "_columns": [
+        "current",
+        "baseline",
+        "percentage"
+      ],
+      "_dataType": "virtual",
+      "_dataSource": "kdb",
+      "_connection": "gpuvarbackend",
+      "_connection_Viewstate": "",
+      "_mappings": {
+        "key": "current",
+        "mappings": {},
+        "value": "current"
+      },
+      "_maxRows": 2000,
+      "_subscriptionType": "static",
+      "_subscriptionInterval": 3,
+      "_layout": [
+        {
+          "isExpanded": true,
+          "weight": 2
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": true,
+          "weight": 0
+        },
+        {
+          "isExpanded": false,
+          "weight": 2
+        }
+      ],
+      "_subscriptionKey": "",
+      "_virtualParams": [
+        {
+          "name": "source",
+          "index": 0,
+          "type": "datasource",
+          "value": "GPU",
+          "isVirtual": true
+        }
+      ],
+      "_virtualQueryString": "function (source, callback) {\n\n       var res ={\n\t\t\tcolumns: [ \"current\", \"baseline\", \"percentage\", ],\n\t\t\tmeta: { \"current\": 9, \"baseline\": 19, \"percentage\": 9},\n\t\t\trows:[\n\t\t\t\t{\n\t\t\t\t\"current\":  source.rows[0].queryLatency,\n\t\t\t\t\"percentage\": ( source.rows[0].queryLatency.i / 90000000 )*0.01,\n\t\t\t\t\"baseline\": \"00:00:09\",\n\t\t\t\t}\n\t\t\t]\n\t\t}\n    \n    callback(res);\n\n}"
+    },
+    "CPU": {
+      "_autoExec": true,
+      "_autoExecute": false,
+      "_columns": [
+        "date",
+        "VAR",
+        "queryLatency"
+      ],
+      "_dataType": "analytic",
+      "_dataSource": "kdb",
+      "_connection": "gpuvarbackend",
+      "_connection_Viewstate": "",
+      "_mappings": {
+        "key": "date",
+        "mappings": {},
+        "value": "VAR"
+      },
+      "_maxRows": 2000,
+      "_forceReset": true,
+      "_subscriptionType": "static",
+      "_subscriptionInterval": 3,
+      "_layout": [
+        {
+          "isExpanded": true,
+          "weight": 2
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": true,
+          "weight": 0
+        },
+        {
+          "isExpanded": false,
+          "weight": 2
+        }
+      ],
+      "_selectedAnalytic": "fcpu2",
+      "_analyticParams": [
+        {
+          "id": "level",
+          "name": "level",
+          "type": "float",
+          "description": "",
+          "required": false,
+          "value": "<%Form/level%>",
+          "isViewState": true
+        },
+        {
+          "id": "risk",
+          "name": "risk",
+          "type": "long",
+          "description": "",
+          "required": false,
+          "value": "<%Form/riskGroup%>",
+          "isViewState": true
+        },
+        {
+          "id": "startDate",
+          "name": "startDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%Form/startDate%>",
+          "isViewState": true
+        },
+        {
+          "id": "endDate",
+          "name": "endDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%Form/endDate%>",
+          "isViewState": true
+        }
+      ],
+      "_analyticParameters": [
+        {
+          "id": "level",
+          "name": "level",
+          "type": "float",
+          "description": "",
+          "required": false,
+          "value": "<%Form/level%>",
+          "isViewState": true
+        },
+        {
+          "id": "risk",
+          "name": "risk",
+          "type": "long",
+          "description": "",
+          "required": false,
+          "value": "<%Form/riskGroup%>",
+          "isViewState": true
+        },
+        {
+          "id": "startDate",
+          "name": "startDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%Form/startDate%>",
+          "isViewState": true
+        },
+        {
+          "id": "endDate",
+          "name": "endDate",
+          "type": "date",
+          "description": "",
+          "required": false,
+          "value": "<%Form/endDate%>",
+          "isViewState": true
+        }
+      ],
+      "_streamingParameters": {
+        "_dashboardsType": "viewstate",
+        "value": "CPU/_streamingParameters"
+      },
+      "_subscriptionKey": "",
+      "_isStreamingSubscription": false,
+      "_hasUpdateQuery": false,
+      "_updateQueryString": "",
+      "_updateType": "query",
+      "_pageSize": 2000,
+      "_serverPaging": false
+    },
+    "CPU Latency": {
+      "_pagingType": "NONE",
+      "_autoExecute": true,
+      "_autoExec": true,
+      "_columns": [
+        "current",
+        "baseline",
+        "percentage"
+      ],
+      "_dataType": "virtual",
+      "_dataSource": "kdb",
+      "_connection": "gpuvarbackend",
+      "_connection_Viewstate": "",
+      "_mappings": {
+        "key": "current",
+        "mappings": {},
+        "value": "baseline"
+      },
+      "_maxRows": 2000,
+      "_subscriptionType": "static",
+      "_subscriptionInterval": 3,
+      "_layout": [
+        {
+          "isExpanded": true,
+          "weight": 2
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": true,
+          "weight": 0
+        },
+        {
+          "isExpanded": true,
+          "weight": 2
+        }
+      ],
+      "_subscriptionKey": "",
+      "_virtualParams": [
+        {
+          "name": "source",
+          "index": 0,
+          "type": "datasource",
+          "value": "CPU",
+          "isVirtual": true
+        }
+      ],
+      "_virtualQueryString": "function (source, callback) {\n\n     var res ={\n\t\t\tcolumns: [ \"current\", \"baseline\", \"percentage\", ],\n\t\t\tmeta: { \"current\": 9, \"baseline\": 19, \"percentage\": 9},\n\t\t\trows:[\n\t\t\t\t{\n\t\t\t\t\"current\":  source.rows[0].queryLatency,\n\t\t\t\t\"percentage\": (source.rows[0].queryLatency.i / 90000000) * 0.01,\n\t\t\t\t\"baseline\": \"00:00:09\",\n\t\t\t\t}\n\t\t\t]\n\t\t}\n    \n    callback(res);\n\n}"
+    },
+    "Test": {
+      "_pagingType": "NONE",
+      "_autoExecute": true,
+      "_autoExec": true,
+      "_columns": [
+        "x",
+        "GPU"
+      ],
+      "_dataType": "query",
+      "_dataSource": "kdb",
+      "_connection": "gpuvarbackend",
+      "_connection_Viewstate": "",
+      "_mappings": {
+        "key": "x",
+        "mappings": {},
+        "value": "GPU"
+      },
+      "_maxRows": 2000,
+      "_subscriptionType": "polling",
+      "_subscriptionInterval": 3,
+      "_layout": [
+        {
+          "isExpanded": true,
+          "weight": 2
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": true,
+          "weight": 0
+        },
+        {
+          "isExpanded": false,
+          "weight": 2
+        }
+      ],
+      "_queryString": "tmp:select GPU:1e-6*`long$queryLatency from latencies where mode=`GPU;\r\nselect i,GPU from tmp",
+      "_queryParams": [],
+      "_subscriptionKey": "",
+      "_hasUpdateQuery": false,
+      "_updateQueryParams": [],
+      "_updateQueryString": "",
+      "_updateType": "query",
+      "_pageSize": 2000,
+      "_serverPaging": false
+    },
+    "Test copy": {
+      "_pagingType": "NONE",
+      "_autoExecute": true,
+      "_autoExec": true,
+      "_columns": [
+        "x",
+        "CPU"
+      ],
+      "_dataType": "query",
+      "_dataSource": "kdb",
+      "_connection": "gpuvarbackend",
+      "_connection_Viewstate": "",
+      "_mappings": {
+        "key": "x",
+        "mappings": {},
+        "value": "CPU"
+      },
+      "_maxRows": 2000,
+      "_subscriptionType": "polling",
+      "_subscriptionInterval": 3,
+      "_layout": [
+        {
+          "isExpanded": true,
+          "weight": 2
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": false,
+          "weight": 1
+        },
+        {
+          "isExpanded": true,
+          "weight": 0
+        },
+        {
+          "isExpanded": true,
+          "weight": 2
+        }
+      ],
+      "_queryString": "tmp:select CPU:1e-6*`long$queryLatency from latencies where mode=`CPU;\r\nselect i,CPU from tmp",
+      "_queryParams": [],
+      "_subscriptionKey": "",
+      "_hasUpdateQuery": false,
+      "_updateQueryParams": [],
+      "_updateQueryString": "",
+      "_updateType": "query",
+      "_pageSize": 2000,
+      "_serverPaging": false
+    }
+  },
+  "worksheetPadding": 0,
+  "widgetsSpacing": 0,
+  "borderColor": "000000",
+  "borderBackground": "000000",
+  "transparentBackground": true,
+  "borderWidth": 0,
+  "borderRounding": 0,
+  "borderSpacing": 0,
+  "borderShadow": false,
+  "saveViewerState": "enabled",
+  "hostnameAccess": "",
+  "hidePdfGlobalVS": false,
+  "hierarchicalRules": {
+    "ChartHierarchicalRules": [],
+    "GridHierarchicalRules": []
+  },
+  "hash": "9abd379d-6cdb-4219-a235-0571c685c30b",
+  "enableShareDashboard": false,
+  "notifications": {
+    "Notifications": {
+      "_Version": "4.2.0s2",
+      "Enabled": true,
+      "InBrowserNotifications": false,
+      "Position": "Bottom Right",
+      "MaxVisibleCount": 3,
+      "FadeOut": 5,
+      "Icon": "bell-o",
+      "Sound": "beep",
+      "SoundVolume": 100,
+      "Grouping": false,
+      "GroupingInterval": 1,
+      "triggers": []
+    }
+  },
+  "showLoadingIndicators": true,
+  "unsavedViewerPrompt": false,
+  "advancedCss": ".latency-card {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-family: Arial, Helvetica, sans-serif;\r\n    text-align: center;\r\n}\r\n\r\n.latency-value {\r\n    font-size: 30px;\r\n    font-weight: 700;\r\n    color: #2ecc71; /* green */\r\n    line-height: 1.2;\r\n}\r\n\r\n.latency-value-red {\r\n    font-size: 30px;\r\n    font-weight: 700;\r\n    color: #C90000; /* red */\r\n    line-height: 1.2;\r\n}\r\n\r\n.latency-label {\r\n    margin-top: 6px;\r\n    font-size: 16px;\r\n    font-weight: 600;\r\n    color: #555;\r\n    letter-spacing: 0.5px;\r\n}\r\n\r\n.latency-change {\r\n    margin-top: 8px;\r\n    font-size: 14px;\r\n    font-weight: 500;\r\n    color: #2ecc71;\r\n}\r\n\r\n.latency-change-red {\r\n    margin-top: 8px;\r\n    font-size: 14px;\r\n    font-weight: 500;\r\n    color: #C90000; /* red */\r\n}",
+  "cssClasses": "",
+  "version": "v2.14.0",
+  "mainMenuButton": "Hide (End User only)",
+  "enableSaveViewState": true,
+  "viewStateBinding": false,
+  "wasChanged": false,
+  "action": "add",
+  "shortcuts": []
+}
