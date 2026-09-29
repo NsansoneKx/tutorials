@@ -15,9 +15,13 @@ The full API reference can be found on the [GPU reference card](https://code.kx.
 
 ## 📖 Tutorials
 
-[Accelerating as-of joins](asOfJoins.ipynb)
+### [Accelerating as-of joins](asOfJoins.ipynb)
 
-[Sorting data in-memory and on-disk](Sorting.ipynb)
+### [Sorting data in-memory and on-disk](Sorting.ipynb)
+
+### [Transaction Cost Analysis (TCA)](TCA.ipynb)
+
+### [Value at Risk (VaR)](VaR.ipynb)
 
 ## Running a KDB-X GPU Application
 
@@ -53,6 +57,10 @@ docker run --rm -it -p 8888:8888 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/exam
 **asOfJoins.ipynb**
 ```bash
 docker run --rm -it -p 8888:8888 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/example kdbxgpu asOfJoins.ipynb
+```
+**VaR.ipynb**
+```bash
+docker run --rm -it -p 8888:8888 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/example kdbxgpu VaR.ipynb
 ```
 
 #### Queries
