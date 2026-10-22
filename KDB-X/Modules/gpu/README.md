@@ -58,6 +58,13 @@ docker run --rm -it -p 8888:8888 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/exam
 ```bash
 docker run --rm -it -p 8888:8888 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/example kdbxgpu asOfJoins.ipynb
 ```
+**TCA.ipynb**
+```bash
+docker run --rm -it -p 127.0.0.1:8888:8888 -p 127.0.0.1:5000:5000 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/example kdbxgpu TCA.ipynb
+```
+The notebook generates an in-memory sample and starts a q backend. Port 5000 lets
+an optional KX Dashboard connect to the same session; see the [TCA guide](tca/README.md).
+
 **VaR.ipynb**
 ```bash
 docker run --rm -it -p 8888:8888 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/example kdbxgpu VaR.ipynb

@@ -69,3 +69,59 @@ Go to http://localhost:10001.
 ** Modify the port 10001 as needed if it is not available **
 
 View the demo 'TCA: GPU V CPU'
+
+## Run the notebook
+
+Open [TCA.ipynb](../TCA.ipynb) from `KDB-X/Modules/gpu` with the Python 3 kernel.
+It generates an in-memory sample, starts its own q server on port 5000, and uses
+[analytics.q](analytics.q) for the same calculations as the standalone backend.
+The notebook includes CPU/GPU parity checks, repeated timings, and a markout plot.
+Set `USE_GPU = False` to study the CPU path without CUDA. The supplied dashboard
+queries both modes and requires GPU mode.
+
+To use the dashboard with the notebook, follow the notebook's import instructions
+and connect `gputcabackend` to its q server. Do not also start `backend.q` on that
+port. Keep the kernel running; use the cleanup cell when finished. An optional
+iframe embeds the dashboard if browser policies allow it.
+
+## Calculation and shared API
+
+`trade` needs `date` (date), `time` (time-of-day), `sym` (symbol), and `price`
+(positive finite numeric). Other trade columns are retained. `quote` needs `date`,
+`time`, `sym`, `bid`, and `ask`. In-memory datagen returns time-of-day values without
+`date`; the notebook adds a sample date. Persisted datagen databases already have
+partitions supplying the date.
+
+| Function | Arguments | Result |
+|---|---|---|
+| `.tca.prepare[d;gpuEnabled]` | Non-null date atom; boolean atom | Null; prepares sorted midpoint quotes in `q`, and GPU quote keys in `Q` when enabled. Resets `latencies`. Call after changing the data. |
+| `fcpu[sy]` | Symbol atom | Trade table for the prepared date and symbol, original execution timestamps, and fractional markouts `t0` through `t49`. |
+| `fgpu[sy]` | Symbol atom | Same schema using GPU as-of joins; errors if GPU mode was not prepared. |
+| `calcLatency[s;p]` | Symbol atom; `CPU` or `GPU` symbol | Markout table plus `date`, `hour`, and per-query `queryLatency` (timespan). Rejects other modes. |
+
+The `.tca.midAt` and `.tca.run` functions are internal helpers. For example, after
+loading data and `analytics.q`:
+
+```q
+.tca.prepare[2026.01.02;0b]
+fcpu first exec sym from trade
+calcLatency[first exec sym from trade;`CPU]
+```
+
+Each horizon uses the most recent midpoint at or before execution time plus
+`10*h` milliseconds. The raw return is `(mid-price)%price`. All horizons are
+multiplied by the **original** `signum` of the raw zero-horizon return. This fixes
+the previous backend's mutation of `t0` before later columns used its sign.
+The result matches the dashboard's spread-capture convention, not an order-side
+implementation-shortfall metric. An initial return of zero makes the signed
+curve zero wherever the midpoint exists. Multiply by 10,000 for basis points.
+
+No matching preceding quote produces a null. Quotes carry forward without a
+freshness limit; an empty quote table produces nulls for every horizon. An unknown
+symbol returns an empty table with the markout schema. Invalid prices raise an
+error. `latencies` records each successful call's mode, symbol, and elapsed time.
+
+GPU execution keeps quote join keys resident and uploads only the trade probe
+keys at each horizon. Midpoints are returned to CPU for arithmetic. Timings include
+these transfers and exclude initial quote preparation. This is a mixed-residency
+example, not a fully GPU-resident calculation or a claimed speedup.
