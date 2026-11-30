@@ -60,10 +60,12 @@ docker run --rm -it -p 8888:8888 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/exam
 ```
 **TCA.ipynb**
 ```bash
-docker run --rm -it -p 127.0.0.1:8888:8888 -p 127.0.0.1:5000:5000 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/example kdbxgpu TCA.ipynb
+docker run --rm -it -p 127.0.0.1:8888:8888 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/example kdbxgpu TCA.ipynb
 ```
-The notebook generates an in-memory sample and starts a q backend. Port 5000 lets
-an optional KX Dashboard connect to the same session; see the [TCA guide](tca/README.md).
+The notebook generates trades and quotes in memory using `kx.datagen.capmkts`.
+Install that module in the mounted KDB-X installation using the
+[datagen installation instructions](https://github.com/KxSystems/datagen/blob/main/docs/install.md).
+For the standalone KX Dashboard backend, see the [TCA guide](tca/README.md).
 
 **VaR.ipynb**
 ```bash
@@ -72,10 +74,32 @@ docker run --rm -it -p 8888:8888 --gpus all -v $HOME/.kx:/app/.kx -v .:/app/exam
 
 #### Queries
 
-Once up and running, these notebooks can be interacted with in several ways:
-1. Connect to the notebook at `localhost:8888/lab/tree/<notebook_name>.ipynb` and follow the instructions
-2. In VSCode, the Jupyter Notebook file can be pointed directly at `http://127.0.0.1:8888/lab` and code can then be executed directly from within the VSCode notebook (may require the [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter))
-3. To run via q terminal within the container, connect to the running docker container using `docker exec -it <docker_container_id> /bin/bash` - from this bash terminal, run `q` to start a q session, and all q code could then be executed directly from there
+Connect to the Jupyter server in the running container before executing cells:
+
+1. In a browser, open `http://localhost:8888/lab/tree/<notebook_name>.ipynb` and select **Python 3 (ipykernel)**.
+2. In VS Code, open the notebook, choose **Select Kernel → Existing Jupyter Server**, enter `http://127.0.0.1:8888`, and select the server's **Python 3** kernel. This requires the [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter). Selecting a local Python environment runs the code on your host instead of in the container.
+
+Jupyter starts in `/app/example`, the mounted `KDB-X/Modules/gpu` directory.
+PyKX runs q inside the selected Python kernel, with access to the container's CUDA
+environment and the KDB-X installation mounted at `/app/.kx`. The notebook does
+not need to launch a separate q server or connect over IPC.
+
+TCA and VaR begin with the following Python bootstrap, then use plain q in every
+remaining code cell:
+
+```python
+import pykx as kx
+kx.util.jupyter_qfirst_enable()
+```
+
+Run the cells in order. To rerun the entire notebook, restart the kernel first so
+the Python bootstrap runs before q-first mode is enabled. All data generation,
+analytics, checks, and timing summaries run in q. See the
+[PyKX q-first documentation](https://code.kx.com/pykx/4.0/examples/jupyter-integration.html#q-first-mode).
+
+For a q terminal, use `docker exec -it <docker_container_id> /bin/bash`, then run
+`q` from `/app/example`. Skip the Python bootstrap and copy the q cells into that
+session. This starts an independent session with its own data.
 
 To learn more about KDB-X modules, visit [KDB-X Module Management](https://code.kx.com/kdb-x/modules/module-framework/overview.html).
 

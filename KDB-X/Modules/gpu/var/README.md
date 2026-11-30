@@ -77,3 +77,23 @@ Go to http://localhost:10001.
 ** Modify the port 10001 as needed if it is not available **
 
 View the demo 'Value at Risk: GPU V CPU'
+
+## Run the notebook
+
+[VaR.ipynb](../VaR.ipynb) is a smaller, in-memory walkthrough. Follow the
+[GPU README Queries section](../README.md#queries) to select the Python 3 kernel
+in the running container. The notebook imports PyKX and enables
+`kx.util.jupyter_qfirst_enable()`; all subsequent code, including data generation,
+runs in q in that kernel. It does not start a separate q process or connect over
+IPC.
+
+The default sample contains 500,000 PnL rows across two dates. Adjust `nDays`,
+`nPositions`, and `nScenarios` in the q configuration cell to change its size.
+Set `useGPU:0b` for the CPU-only walkthrough. The notebook joins ownership and
+weights, compares CPU/GPU scenario aggregation, and reports lower-tail PnL,
+nonnegative loss VaR, and query timings as q tables. Quantiles run on the CPU
+for both paths after the scenario totals have been retrieved.
+
+The notebook generates data directly in q and requires no persisted database.
+The standalone dashboard workflow above still uses its existing `datagen.q`
+generator with PyKX and NumPy, and runs its own backend.

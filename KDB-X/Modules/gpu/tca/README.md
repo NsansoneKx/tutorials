@@ -73,16 +73,17 @@ View the demo 'TCA: GPU V CPU'
 ## Run the notebook
 
 Open [TCA.ipynb](../TCA.ipynb) from `KDB-X/Modules/gpu` with the Python 3 kernel.
-It generates an in-memory sample, starts its own q server on port 5000, and uses
-[analytics.q](analytics.q) for the same calculations as the standalone backend.
-The notebook includes CPU/GPU parity checks, repeated timings, and a markout plot.
-Set `USE_GPU = False` to study the CPU path without CUDA. The supplied dashboard
-queries both modes and requires GPU mode.
+Follow [Queries in the GPU README](../README.md#queries) to connect to the
+container's Jupyter server. After the PyKX bootstrap enables q-first mode, every
+code cell runs q in that kernel. The notebook generates an in-memory sample and
+uses [analytics.q](analytics.q) for the same calculations as the standalone
+backend. It includes CPU/GPU parity checks, repeated timings, and a table of
+average markouts and valid observation counts at each horizon.
 
-To use the dashboard with the notebook, follow the notebook's import instructions
-and connect `gputcabackend` to its q server. Do not also start `backend.q` on that
-port. Keep the kernel running; use the cleanup cell when finished. An optional
-iframe embeds the dashboard if browser policies allow it.
+Set `useGPU:0b` in the notebook to study the CPU path without CUDA. Restart the
+kernel before rerunning from the Python bootstrap. The notebook does not open
+an IPC port for Dashboards; use the persisted-data and standalone backend steps
+above to run the dashboard. That backend has its own data and requires GPU mode.
 
 ## Calculation and shared API
 
